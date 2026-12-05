@@ -12,13 +12,32 @@ function healthResponse(body, status = 200) {
   });
 }
 
+function errorDetails(error) {
+  return {
+    name: error?.name,
+    code: error?.code ?? error?.cause?.code,
+    codeName: error?.codeName,
+  };
+}
+
 export async function GET() {
   try {
     await connectDB();
     await mongoose.connection.db.admin().ping();
     return healthResponse({ ok: true, database: "connected" });
   } catch (error) {
-    console.error("[health] database check failed:", error?.message || error);
+    const servers = error?.reason?.servers;
+    console.error("[health] database check failed:", JSON.stringify({
+      uriConfigured: Boolean(process.env.MONGODB_URI),
+      error: errorDetails(error),
+      topology: error?.reason?.type,
+      servers: servers instanceof Map
+        ? Array.from(servers.values(), (server) => ({
+            type: server.type,
+            ...errorDetails(server.error),
+          }))
+        : undefined,
+    }));
     return healthResponse({ ok: false, database: "unavailable" }, 503);
   }
 }
