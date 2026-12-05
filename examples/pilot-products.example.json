@@ -1,0 +1,64 @@
+{
+  "categories": [
+    {
+      "name": "Dining Tables",
+      "slug": "dining-tables",
+      "order": 1
+    }
+  ],
+  "products": [
+    {
+      "nameEn": "Example Extending Dining Table",
+      "nameZh": "",
+      "slug": "example-extending-dining-table",
+      "category": "dining-tables",
+      "description": "Replace this example with your real pilot product copy.",
+      "material": "Solid oak",
+      "catalogueSource": "Pilot catalogue",
+      "cataloguePage": 1,
+      "variants": [
+        {
+          "sku": "HG-EXAMPLE-180",
+          "supplierModel": "FACTORY-MODEL-180",
+          "color": "Natural",
+          "material": "Solid oak",
+          "size": {
+            "l": 1800,
+            "w": 900,
+            "h": 760
+          },
+          "price": 78500,
+          "images": [
+            {
+              "url": "https://res.cloudinary.com/demo/image/upload/cld-sample.jpg",
+              "publicId": "demo/cld-sample"
+            }
+          ]
+        },
+        {
+          "sku": "HG-EXAMPLE-180-240",
+          "supplierModel": "FACTORY-MODEL-180-240",
+          "color": "Natural",
+          "material": "Solid oak",
+          "size": {
+            "w": 900,
+            "h": 760,
+            "min": {
+              "l": 1800
+            },
+            "max": {
+              "l": 2400
+            }
+          },
+          "price": null,
+          "images": [
+            {
+              "url": "https://res.cloudinary.com/demo/image/upload/cld-sample-2.jpg",
+              "publicId": "demo/cld-sample-2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-navy: #1F3A6E;
+  --color-footer: #F3F3F3;
+  --color-text-muted: #777777;
+  --color-accent: #F2B07A;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-stone-800 antialiased;
+}
+
+::selection {
+  @apply bg-accent-200 text-brand-900;
+}
+
+.focus-ring {
+  @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
