@@ -124,6 +124,25 @@ Requirements: Node.js 20.9+ and a MongoDB Atlas database.
 
 8. Open <http://localhost:3000>, click a product, then click **Interested / Buy**. The message contains the product name, SKU and page URL. A lead document is written to the `leads` collection.
 
+## Free prototype deployment
+
+Use the Render Blueprint in `render.yaml` with a repository containing the app source. The free Node web service serves the catalogue and its API routes. Run catalogue uploads locally, and keep `.env`, local import data, and the supplier PDFs out of the deployment repository.
+
+Enter `MONGODB_URI`, `NEXT_PUBLIC_WHATSAPP_NUMBER`, and the prototype's HTTPS origin as `NEXT_PUBLIC_SITE_URL` in Render. Add the service's outbound IP ranges to the Atlas project's IP access list. After deployment, verify that `/api/health` returns 200, product pages load, and the enquiry links use the prototype's public origin.
+
+The free service sleeps when idle. Catalogue downloads remain unavailable until approved PDFs are configured in private storage.
+
+## Publishing catalogue downloads
+
+Set `CATALOGUE_DOWNLOAD_DIR` to a private directory accessible to the Next.js server. Place only approved PDFs there, using these filenames:
+
+- `bedside-dressing-tables.pdf`
+- `wood-furniture.pdf`
+- `office-chairs.pdf`
+- `sofas.pdf`
+
+Keep this directory outside `public/`. Each present file enables its download form. The server records the submitted mobile number and catalogue in MongoDB before serving the PDF. Missing files remain marked “PDF coming soon.”
+
 ## Importing a supplier catalogue
 
 Run these commands locally from the repository root. Choose new output folders for the review and batch.

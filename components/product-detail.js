@@ -37,7 +37,6 @@ export default function ProductDetail({ product }) {
   const activeImage = images[imageIndex] || images[0] || null;
   const nameSku = variants.find(({ sku }) => sku && product.nameEn.endsWith(` ${sku}`))?.sku;
   const displayName = nameSku ? product.nameEn.slice(0, -nameSku.length).trimEnd() : product.nameEn;
-  const isCoffeeTable = product.category?.slug === "coffee-tables";
   const specs = [
     ["Material", variant?.material || product.material],
     ["Dimensions", formatDimensions(variant?.size)],
@@ -46,7 +45,7 @@ export default function ProductDetail({ product }) {
   ].filter(([, value]) => value);
 
   return (
-    <div className="mx-auto max-w-8xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div className="showroom-shell py-8 md:py-12">
       <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted">
         <ol className="flex flex-wrap items-center gap-2">
           <li>
@@ -65,19 +64,17 @@ export default function ProductDetail({ product }) {
         </ol>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-14">
         <div className="space-y-4">
-          <div className={`relative overflow-hidden rounded-3xl border border-brand-200 bg-white ${
-            isCoffeeTable ? "aspect-[4/3] max-h-[440px]" : "aspect-square"
-          }`}>
+          <div className="showroom-panel relative aspect-[4/3] max-h-[440px] overflow-hidden bg-card-surface">
             {activeImage?.url ? (
               <Image
                 src={activeImage.url}
                 alt={`${displayName}${variant?.color ? ` in ${variant.color}` : ""}`}
                 fill
-                priority
+                preload
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                className={isCoffeeTable ? "object-contain p-4 sm:p-6" : "object-cover"}
+                className="object-contain p-4 sm:p-6"
               />
             ) : (
               <div className="flex h-full items-center justify-center px-6 text-center text-sm text-muted">
@@ -108,7 +105,7 @@ export default function ProductDetail({ product }) {
                     alt=""
                     fill
                     sizes="140px"
-                    className={isCoffeeTable ? "object-contain p-1" : "object-cover"}
+                    className="object-contain p-1"
                   />
                 </button>
               ))}
@@ -116,11 +113,11 @@ export default function ProductDetail({ product }) {
           ) : null}
         </div>
 
-        <div>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-brand-700">
+        <div className="min-w-0">
+          <p className="text-xs font-semibold uppercase tracking-[0.12em] text-card-label">
             {product.category?.name || "Furniture"}
           </p>
-          <h1 className="mt-3 font-display text-3xl leading-tight text-brand-900 sm:text-4xl">
+          <h1 className="showroom-title mt-2">
             {displayName}
           </h1>
           {product.nameZh ? <p className="mt-2 text-lg text-muted">{product.nameZh}</p> : null}
@@ -172,19 +169,7 @@ export default function ProductDetail({ product }) {
             </div>
           ) : null}
 
-          <div className="mt-8 rounded-2xl border border-brand-200 bg-white p-5 sm:p-6">
-            <h2 className="text-sm font-semibold uppercase tracking-wide text-brand-900">Specifications</h2>
-            <dl className="mt-4 divide-y divide-brand-100 text-sm">
-              {specs.map(([label, value]) => (
-                <div key={label} className="flex items-start justify-between gap-6 py-3 first:pt-0 last:pb-0">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="text-right font-medium text-brand-800">{value}</dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div className="mt-8 space-y-3">
+          <div className="mt-7 space-y-3">
             <InterestedButton
               product={{ id: product.id, nameEn: product.nameEn, displayName, slug: product.slug }}
               variant={{ sku: variant?.sku }}
@@ -194,6 +179,19 @@ export default function ProductDetail({ product }) {
               Your message opens in WhatsApp with the selected product and page link filled in.
             </p>
           </div>
+          {specs.length > 0 && (
+            <div className="showroom-panel mt-7 p-5 sm:p-6">
+              <h2 className="text-lg font-semibold text-brand-900">Specifications</h2>
+              <dl className="mt-4 divide-y divide-showroom-line text-sm">
+                {specs.map(([label, value]) => (
+                  <div key={label} className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.7fr)] gap-4 py-3 first:pt-0 last:pb-0">
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="break-words text-right font-medium text-brand-800">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          )}
         </div>
       </div>
     </div>

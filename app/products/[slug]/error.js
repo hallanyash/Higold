@@ -6,7 +6,7 @@ export default function ProductError({ reset }) {
   return (
     <div className="mx-auto max-w-2xl px-4 py-24 text-center sm:px-6">
       <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-700">Temporary issue</p>
-      <h1 className="mt-3 font-display text-3xl text-brand-900 sm:text-4xl">
+      <h1 className="showroom-title mt-3">
         We could not load this product
       </h1>
       <p className="mt-4 text-muted">
@@ -16,7 +16,7 @@ export default function ProductError({ reset }) {
         <button
           type="button"
           onClick={() => reset()}
-          className="focus-ring inline-flex rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800"
+          className="focus-ring showroom-action"
         >
           Try again
         </button>

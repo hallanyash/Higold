@@ -3,7 +3,7 @@ import Link from "next/link";
 export function Section({ id, className = "", children }) {
   return (
     <section id={id} className={className}>
-      <div className="mx-auto max-w-7xl px-6 py-16 md:py-20">{children}</div>
+      <div className="showroom-shell py-14 md:py-20">{children}</div>
     </section>
   );
 }
@@ -11,18 +11,18 @@ export function Section({ id, className = "", children }) {
 export function Heading({ children, inverse = false }) {
   return (
     <div className="text-center">
-      <h2 className={`text-[28px] font-semibold leading-tight md:text-[32px] ${inverse ? "text-white" : "text-brand-700"}`}>
+      <h2 className={`text-balance font-display text-[30px] leading-tight tracking-tight md:text-[38px] ${inverse ? "text-white" : "text-brand-900"}`}>
         {children}
       </h2>
-      <div aria-hidden="true" className={`mx-auto mt-3 h-1 w-12 rounded-full ${inverse ? "bg-accent-500" : "bg-brand-700"}`} />
+      <div aria-hidden="true" className="mx-auto mt-4 h-0.5 w-10 bg-accent-500" />
     </div>
   );
 }
 
 export function Action({ href, label, inverse = false, external = false }) {
-  const className = `focus-ring inline-flex min-h-11 items-center justify-center rounded-lg px-5 py-3 text-sm font-semibold transition ${
-    inverse ? "bg-accent-500 text-brand-900 hover:bg-accent-400" : "bg-brand-700 text-white hover:bg-brand-800"
-  }`;
+  const className = inverse
+    ? "focus-ring inline-flex min-h-11 items-center justify-center rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-accent-400 motion-safe:transition-colors"
+    : "focus-ring showroom-action";
 
   if (external) {
     return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>;

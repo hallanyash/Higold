@@ -143,16 +143,16 @@ export default function HeroCarousel({ slides }) {
               <SlideImage slide={slide} first={index === 0} />
             )}
             {slide.title && (
-              <div className="relative flex h-full items-center bg-gradient-to-r from-black/50 to-transparent pb-8 text-white">
+              <div className="relative flex h-full items-center bg-gradient-to-r from-black/75 via-black/45 to-black/15 pb-8 text-white md:to-transparent">
                 <div className="mx-auto w-full max-w-7xl px-6 md:px-24">
-                  <Title className="max-w-2xl text-3xl font-semibold leading-tight md:text-5xl lg:text-6xl">
+                  <Title className="max-w-2xl text-balance font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.06] tracking-tight">
                     {slide.title}
                   </Title>
                   {slide.subtitle && <p className="mt-3 max-w-lg text-base md:text-lg">{slide.subtitle}</p>}
                   {slide.ctaLabel && slide.ctaHref && (
                     <a
                       href={slide.ctaHref}
-                      className="focus-ring mt-5 inline-flex rounded bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800"
+                      className="focus-ring mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-accent-100 motion-safe:transition-colors"
                     >
                       {slide.ctaLabel}
                     </a>

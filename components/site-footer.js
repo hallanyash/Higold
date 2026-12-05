@@ -23,8 +23,8 @@ export default function SiteFooter() {
   const { address, email, phones } = site.contact;
 
   return (
-    <footer className="border-t border-brand-100 bg-white">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
+    <footer className="border-t border-showroom-line bg-showroom-canvas">
+      <div className="showroom-shell grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
         <div>
           <Link href="/" className="focus-ring inline-flex max-w-full rounded">
             <Image src={logo} alt={site.name} unoptimized className="h-auto w-36 sm:w-40" />
@@ -64,8 +64,8 @@ export default function SiteFooter() {
           </ul>
         </div>
       </div>
-      <div className="border-t border-brand-100 bg-footer">
-        <p className="mx-auto max-w-7xl px-6 py-4 text-xs text-stone-600">&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      <div className="border-t border-showroom-line bg-footer">
+        <p className="showroom-shell py-4 text-xs text-muted">&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
       </div>
     </footer>
   );

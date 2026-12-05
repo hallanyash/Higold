@@ -18,17 +18,17 @@ export default function ContactPage() {
 
   return (
     <section className="bg-footer">
-      <div className="mx-auto max-w-7xl px-6 py-14 md:py-20">
-        <h1 className="text-4xl font-semibold leading-tight text-brand-900 md:text-5xl">Contact Us</h1>
-        <div aria-hidden="true" className="mt-4 h-1 w-12 rounded-full bg-brand-700" />
+      <div className="showroom-shell py-12 md:py-20">
+        <h1 className="showroom-title">Contact Us</h1>
+        <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />
         <p className="mt-5 max-w-xl leading-relaxed text-stone-700">
           Ask us about a product, available finishes, or delivery.
         </p>
 
         <div className="mt-10 grid items-start gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)] lg:gap-10">
-          <aside className="rounded-2xl border border-brand-100 bg-white p-6 md:p-8" aria-labelledby="contact-details">
+          <aside className="showroom-panel p-5 sm:p-6 md:p-8" aria-labelledby="contact-details">
             <h2 id="contact-details" className="text-xl font-semibold text-brand-900">Contact details</h2>
-            <dl className="mt-5 divide-y divide-brand-100">
+            <dl className="mt-5 divide-y divide-showroom-line">
               {phones.length > 0 && (
                 <div className="pb-4">
                   <dt className="text-sm font-semibold text-brand-900">Phone</dt>

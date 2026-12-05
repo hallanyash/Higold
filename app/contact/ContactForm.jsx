@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-const inputClass = "focus-ring mt-2 w-full min-w-0 rounded-lg border border-brand-200 bg-white px-3 py-2.5 text-base text-brand-900";
+const inputClass = "focus-ring showroom-control mt-2 w-full";
 
 export default function ContactForm() {
   const [pending, setPending] = useState(false);
@@ -37,7 +37,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form action="/api/contact" method="post" onSubmit={submit} className="rounded-2xl border border-brand-100 bg-white p-6 md:p-8" aria-labelledby="contact-form-title" aria-busy={pending}>
+    <form action="/api/contact" method="post" onSubmit={submit} className="showroom-panel p-5 sm:p-6 md:p-8" aria-labelledby="contact-form-title" aria-busy={pending}>
       <h2 id="contact-form-title" className="text-xl font-semibold text-brand-900">Send us a message</h2>
       <div className="mt-6 grid gap-5 sm:grid-cols-2">
         <label className="text-sm font-semibold text-brand-900">
@@ -57,7 +57,7 @@ export default function ContactForm() {
           <textarea name="message" rows={5} required maxLength={2000} className={inputClass} />
         </label>
       </div>
-      <button type="submit" disabled={pending} className="focus-ring mt-5 min-h-11 rounded-lg bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800 disabled:opacity-60">
+      <button type="submit" disabled={pending} className="focus-ring showroom-action mt-5 w-full disabled:opacity-60 sm:w-auto">
         {pending ? "Sending…" : "Send message"}
       </button>
       {notice && (

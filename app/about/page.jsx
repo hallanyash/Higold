@@ -36,10 +36,10 @@ export default function AboutPage() {
   return (
     <>
       <section className="bg-footer">
-        <div className="mx-auto grid max-w-7xl items-center gap-9 px-6 py-12 md:grid-cols-2 md:gap-12 md:py-20">
+        <div className="showroom-shell grid items-center gap-9 py-12 md:grid-cols-2 md:gap-12 md:py-20">
           <div>
-            <h1 className="text-4xl font-semibold leading-tight text-brand-900 md:text-5xl">About {site.name}</h1>
-            <div aria-hidden="true" className="mt-5 h-1 w-12 rounded-full bg-brand-700" />
+            <h1 className="showroom-title">About {site.name}</h1>
+            <div aria-hidden="true" className="mt-5 h-0.5 w-10 bg-accent-500" />
             <p className="mt-6 max-w-prose text-base leading-relaxed text-stone-700 md:text-lg">
               We offer furniture for living rooms, dining rooms, and workspaces. Our catalogue brings each piece’s photos and available specifications together so you can compare options before speaking with our team.
             </p>
@@ -47,7 +47,7 @@ export default function AboutPage() {
               <Action href="/products" label="Explore products" />
             </div>
           </div>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl bg-brand-50">
+          <div className="showroom-panel relative aspect-[4/3] overflow-hidden bg-card-surface">
             <Image src={photo.src} alt={photo.alt} fill preload unoptimized sizes="(min-width: 768px) 50vw, 100vw" className="object-cover" />
           </div>
         </div>
@@ -58,7 +58,7 @@ export default function AboutPage() {
         <ul className="mt-9 grid gap-4 md:grid-cols-3">
           {collections.map(({ name, slug, text }) => (
             <li key={slug}>
-              <Link href={`/products/category/${slug}`} prefetch={false} className="focus-ring block h-full rounded-xl border border-brand-100 bg-white p-5 transition-colors hover:border-brand-300 hover:bg-brand-50 md:p-6">
+              <Link href={`/products/category/${slug}`} prefetch={false} className="focus-ring showroom-panel block h-full p-5 hover:border-brand-300 hover:bg-showroom-canvas motion-safe:transition-colors md:p-6">
                 <h3 className="text-lg font-semibold text-brand-900">{name}</h3>
                 <p className="mt-2 leading-relaxed text-stone-600">{text}</p>
               </Link>
@@ -71,7 +71,7 @@ export default function AboutPage() {
         <Heading>How to Enquire</Heading>
         <ol className="mt-9 grid gap-6 md:grid-cols-3">
           {enquirySteps.map(({ title, text }, index) => (
-            <li key={title} className="rounded-xl bg-white p-5 md:p-6">
+            <li key={title} className="showroom-panel p-5 md:p-6">
               <span aria-hidden="true" className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand-700 text-sm font-semibold text-white">{index + 1}</span>
               <h3 className="mt-4 text-lg font-semibold text-brand-900">{title}</h3>
               <p className="mt-2 leading-relaxed text-stone-600">{text}</p>
@@ -82,7 +82,7 @@ export default function AboutPage() {
 
       <Section className="bg-white">
         <Heading>Find Us</Heading>
-        <div className="mt-8 overflow-hidden rounded-2xl border border-brand-100 bg-footer">
+        <div className="showroom-panel mt-8 overflow-hidden">
           <iframe
             src={mapEmbedUrl}
             title={`Location map for ${site.name}`}

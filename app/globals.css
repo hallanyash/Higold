@@ -18,10 +18,38 @@ body {
   @apply bg-white text-stone-800 antialiased;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 ::selection {
   @apply bg-accent-200 text-brand-900;
 }
 
 .focus-ring {
   @apply outline-none focus-visible:ring-2 focus-visible:ring-brand-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white;
+}
+
+@layer components {
+  .showroom-shell {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6;
+  }
+
+  .showroom-title {
+    @apply text-balance font-display text-[clamp(2.25rem,4.5vw,3.75rem)] font-normal leading-[1.08] tracking-tight text-brand-900;
+  }
+
+  .showroom-panel {
+    @apply rounded-2xl border border-showroom-line bg-white;
+  }
+
+  .showroom-action {
+    @apply inline-flex min-h-11 items-center justify-center rounded-lg bg-brand-700 px-5 py-3 text-sm font-semibold text-white hover:bg-brand-800 motion-safe:transition-colors;
+  }
+
+  .showroom-control {
+    @apply min-w-0 rounded-lg border border-showroom-line bg-white px-3 py-2.5 text-base text-brand-900 hover:border-brand-300;
+  }
 }

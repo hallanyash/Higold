@@ -51,8 +51,12 @@ const config = {
           hover: "#116B35",
           pressed: "#0E6030",
         },
-        footer: "#F3F3F3",
-        muted: "#777777",
+        footer: "#F5F3EF",
+        muted: "#65635F",
+        showroom: {
+          canvas: "#FBFAF7",
+          line: "#E5E0D8",
+        },
         nav: {
           text: "#6B6B6B",
           active: "#1F3A6E",

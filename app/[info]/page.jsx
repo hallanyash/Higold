@@ -38,14 +38,15 @@ export default async function InformationPage({ params }) {
   const { address, email, phones } = site.contact;
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16 md:py-20">
-      <h1 className="text-3xl font-semibold text-brand-900 md:text-4xl">{page.title}</h1>
+    <section className="showroom-shell py-12 md:py-20">
+      <h1 className="showroom-title">{page.title}</h1>
+      <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />
       {page.text && <p className="mt-4 max-w-2xl leading-relaxed text-stone-600">{page.text}</p>}
 
       {info === "factory-show" && (
         <div className="mt-8 grid gap-4 sm:grid-cols-3">
           {home.factory.images.map((image) => (
-            <div key={image.src} className="relative aspect-[4/3] overflow-hidden rounded-xl bg-footer">
+            <div key={image.src} className="showroom-panel relative aspect-[4/3] overflow-hidden">
               <Image src={image.src} alt={image.alt} unoptimized fill sizes="(min-width: 640px) 33vw, 100vw" className="object-cover" />
             </div>
           ))}
@@ -55,7 +56,7 @@ export default async function InformationPage({ params }) {
       {info === "news" && (
         <div className="mt-8 grid gap-4 md:grid-cols-3">
           {home.news.items.map((item) => (
-            <article id={item.slug} key={item.slug} className="rounded-xl border border-brand-100 p-5">
+            <article id={item.slug} key={item.slug} className="showroom-panel p-5">
               <h2 className="font-semibold text-brand-900">{item.title}</h2>
               <p className="mt-2 text-stone-600">{item.excerpt}</p>
               <Link href={item.slug === "search-by-sku" ? "/search" : "/products"} className="focus-ring mt-4 inline-block rounded font-medium text-brand-700 hover:underline">
