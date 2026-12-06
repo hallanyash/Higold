@@ -5,15 +5,32 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/app/logo.webp";
-import { navItems, utilityItems } from "@/config/navigation";
-import { productCategories as fallbackProductCategories } from "@/config/product-categories";
+import { catalogueRequest, navItems, utilityItems } from "@/config/navigation";
+import { storefrontProductCategories as fallbackProductCategories } from "@/config/product-categories";
 import { site } from "@/config/site";
+import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ProductMegaMenu from "./ProductMegaMenu";
 
 const CLOSE_DELAY = 150;
 const VIEWPORT_MARGIN = 16;
 const searchItem = utilityItems.find((item) => item.type === "search");
 const productsItem = navItems.find((item) => item.href === "/products");
+
+function CatalogueRequestLink({ onClick }) {
+  if (!site.whatsappNumber) return null;
+
+  return (
+    <a
+      href={buildWhatsAppUrl(site.whatsappNumber, catalogueRequest.message)}
+      target="_blank"
+      rel="noopener noreferrer"
+      onClick={onClick}
+      className="focus-ring inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand-700 px-3 text-sm font-semibold text-white hover:bg-brand-800 motion-safe:transition-colors sm:px-4"
+    >
+      {catalogueRequest.label}
+    </a>
+  );
+}
 
 function menuId(href) {
   const slug = href.replace(/[^a-z0-9]+/gi, "-").replace(/^-+|-+$/g, "");
@@ -428,7 +445,7 @@ export default function Header({ categories = [] }) {
             </ul>
           </nav>
 
-          <div className="hidden min-w-[160px] items-center justify-end gap-6 xl:flex">
+          <div className="hidden min-w-[160px] items-center justify-end gap-4 xl:flex">
             <span aria-hidden="true" className="h-6 w-px bg-nav-divider" />
             {searchItem ? (
               <Link
@@ -439,6 +456,7 @@ export default function Header({ categories = [] }) {
                 <SearchIcon className="h-[18px] w-[18px]" />
               </Link>
             ) : null}
+            <CatalogueRequestLink />
           </div>
 
         <button
@@ -451,7 +469,7 @@ export default function Header({ categories = [] }) {
             setOpenHref(null);
             setMobileOpen((open) => !open);
           }}
-          className="focus-ring col-start-3 ml-auto inline-flex h-10 w-10 items-center justify-center rounded-full border border-brand-100 text-brand-700 xl:hidden"
+          className="focus-ring col-start-3 ml-auto inline-flex size-11 items-center justify-center rounded-full border border-brand-100 text-brand-700 xl:hidden"
         >
           {mobileOpen ? <CloseIcon /> : <MenuIcon />}
         </button>
@@ -503,7 +521,7 @@ export default function Header({ categories = [] }) {
                           aria-expanded={isOpen}
                           aria-controls={`mobile-${menuId(item.href)}`}
                           onClick={() => setOpenHref(isOpen ? null : item.href)}
-                          className="focus-ring rounded-lg p-2 text-muted"
+                          className="focus-ring inline-grid size-11 shrink-0 place-items-center rounded-lg text-muted"
                         >
                           <Chevron className={isOpen ? "rotate-180 transition-transform" : "transition-transform"} />
                         </button>
@@ -520,16 +538,17 @@ export default function Header({ categories = [] }) {
               })}
             </ul>
 
-            <div className="mt-4 flex items-center justify-end border-t border-brand-100 pt-4">
+            <div className="mt-4 flex flex-wrap items-center justify-end gap-4 border-t border-brand-100 pt-4">
               {searchItem ? (
                 <Link
                   href={searchItem.href}
-                  className="focus-ring inline-flex items-center gap-2 rounded-sm text-sm font-medium text-muted"
+                  className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted"
                 >
                   <SearchIcon className="h-4 w-4" />
                   {searchItem.label}
                 </Link>
               ) : null}
+              <CatalogueRequestLink onClick={closeMenus} />
             </div>
           </nav>
         </div>

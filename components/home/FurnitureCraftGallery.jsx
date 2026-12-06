@@ -2,8 +2,9 @@ import Image from "next/image";
 import { home } from "@/config/home";
 import { Action, Heading, Section } from "./Section";
 
-export default function FactoryShowPreview() {
-  const { title, text, images, button } = home.factory;
+export default function FurnitureCraftGallery() {
+  const { title, text, button } = home.craftGallery;
+  const { images } = home.factory;
 
   return (
     <Section className="bg-footer">

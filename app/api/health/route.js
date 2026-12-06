@@ -28,6 +28,11 @@ export async function GET() {
   } catch (error) {
     const servers = error?.reason?.servers;
     console.error("[health] database check failed:", JSON.stringify({
+      runtime: {
+        node: process.version,
+        openssl: process.versions.openssl,
+        mongoose: mongoose.version,
+      },
       uriConfigured: Boolean(process.env.MONGODB_URI),
       error: errorDetails(error),
       topology: error?.reason?.type,

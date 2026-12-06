@@ -11,9 +11,10 @@ export const site = {
   description:
     "Browse the Higold furniture catalogue and enquire about any piece directly on WhatsApp. No online checkout, no customer accounts.",
   contact: {
-    address: "",
-    email: "",
-    phones: [],
+    address: "M326+J42, Godown No. 2 & 3, Nilothi Road, Chander Vihar, New Delhi 110041",
+    email: "highgoldoutdoorfurniture@gmail.com",
+    phones: ["+91 87967 63667"],
+    gstin: "07DHWPR5820M1ZE",
   },
   social: {
     facebook: "",

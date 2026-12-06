@@ -66,7 +66,7 @@ export default function ProductDetail({ product }) {
 
       <div className="grid items-start gap-8 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,1fr)] lg:gap-14">
         <div className="space-y-4">
-          <div className="showroom-panel relative aspect-[4/3] max-h-[440px] overflow-hidden bg-card-surface">
+          <div className="showroom-panel relative aspect-[4/3] max-h-[440px] overflow-hidden bg-white">
             {activeImage?.url ? (
               <Image
                 src={activeImage.url}

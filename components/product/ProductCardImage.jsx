@@ -18,17 +18,14 @@ function MissingImage() {
 }
 
 export default function ProductCardImage({ primary, secondary, alt, priority }) {
-  const [imageState, setImageState] = useState("loading");
+  const [imageFailed, setImageFailed] = useState(false);
   const [secondaryReady, setSecondaryReady] = useState(false);
-  const missing = !primary || imageState === "failed";
+  const missing = !primary || imageFailed;
 
   if (missing) return <MissingImage />;
 
   return (
     <>
-      {imageState === "loading" && (
-        <span aria-hidden="true" className="absolute inset-0 bg-card-skeleton motion-safe:animate-pulse" />
-      )}
       <Image
         src={primary.url}
         alt={alt}
@@ -37,10 +34,7 @@ export default function ProductCardImage({ primary, secondary, alt, priority }) 
         unoptimized
         preload={priority}
         loading={priority ? undefined : "lazy"}
-        placeholder={primary.blurDataURL ? "blur" : "empty"}
-        blurDataURL={primary.blurDataURL}
-        onLoad={() => setImageState("ready")}
-        onError={() => setImageState("failed")}
+        onError={() => setImageFailed(true)}
         className={`${imageClass} ${
           secondaryReady ? "[@media(hover:hover)]:md:group-hover/card:opacity-0"
             : secondary ? "" : "[@media(hover:hover)]:md:motion-safe:group-hover/card:scale-[1.04]"

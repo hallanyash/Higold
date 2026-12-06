@@ -2,25 +2,35 @@
 import Image from "next/image";
 import logo from "@/app/logo.webp";
 import { home } from "@/config/home";
-import { productCategories } from "@/config/product-categories";
+import { storefrontProductCategories } from "@/config/product-categories";
 import { site } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const footerLinks = [
   { href: "/about", label: "About us" },
-  { href: "/factory-show", label: "Factory show" },
   { href: "/downloads", label: "Catalogue downloads" },
-  { href: "/become-an-agent", label: "Become an agent" },
-  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 const linkClass = "focus-ring rounded hover:text-brand-700 hover:underline";
+const contactLinkClass = `${linkClass} inline-flex max-w-full items-center gap-2`;
+const iconClass = "size-4 shrink-0 text-brand-900";
+const whatsappIconClass = "size-4 shrink-0 bg-whatsapp-solid [mask:url(https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/icons/whatsapp.svg)_center/contain_no-repeat]";
+
+function MailIcon() {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClass}>
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  );
+}
 
 export default function SiteFooter() {
   const whatsapp = site.whatsappNumber
     ? buildWhatsAppUrl(site.whatsappNumber, home.contact.greeting)
     : null;
-  const { address, email, phones } = site.contact;
+  const { address, email, phones, gstin } = site.contact;
 
   return (
     <footer className="border-t border-showroom-line bg-showroom-canvas">
@@ -35,7 +45,7 @@ export default function SiteFooter() {
         <nav aria-label="Footer product categories">
           <h2 className="font-semibold text-brand-900">Products</h2>
           <ul className="mt-3 space-y-2 text-sm text-stone-600">
-            {productCategories.map(({ name, slug }) => (
+            {storefrontProductCategories.map(({ name, slug }) => (
               <li key={slug}><Link href={`/products/category/${slug}`} prefetch={false} className={linkClass}>{name}</Link></li>
             ))}
             <li><Link href="/products" prefetch={false} className={linkClass}>All products</Link></li>
@@ -54,13 +64,39 @@ export default function SiteFooter() {
         <div className="min-w-0">
           <h2 className="font-semibold text-brand-900">Contact</h2>
           <ul className="mt-3 space-y-2 break-words text-sm text-stone-600">
-            <li><Link href="/contact" className={linkClass}>Contact us</Link></li>
-            {whatsapp && <li><a href={whatsapp} target="_blank" rel="noopener noreferrer" className={linkClass}>Chat on WhatsApp</a></li>}
-            {email && <li><a href={`mailto:${email}`} className={linkClass}>{email}</a></li>}
+            {whatsapp && (
+              <li>
+                <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
+                  <span aria-hidden="true" className={whatsappIconClass} />
+                  Chat on WhatsApp
+                </a>
+              </li>
+            )}
+            <li>
+              {email ? (
+                <a href={`mailto:${email}`} className={contactLinkClass}>
+                  <MailIcon />
+                  <span className="min-w-0 break-words">{email}</span>
+                </a>
+              ) : (
+                <Link href="/contact" className={contactLinkClass}>
+                  <MailIcon />
+                  Send an enquiry
+                </Link>
+              )}
+            </li>
             {phones.map((phone) => (
-              <li key={phone}><a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className={linkClass}>{phone}</a></li>
+              <li key={phone}>
+                <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className={contactLinkClass}>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={iconClass}>
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 18 18 0 0 1-7.85-2.79 18 18 0 0 1-5.5-5.5A18 18 0 0 1 3.68 5.8 2 2 0 0 1 5.67 3.6h3a2 2 0 0 1 2 1.72l.41 2.83a2 2 0 0 1-.57 2.11l-1.27 1.27a14 14 0 0 0 5.5 5.5l1.27-1.27a2 2 0 0 1 2.11-.57l2.83.41A2 2 0 0 1 22 16.92Z" />
+                  </svg>
+                  {phone}
+                </a>
+              </li>
             ))}
-            {address && <li>{address}</li>}
+            {address && <li><span className="font-medium text-brand-900">Warehouse</span><br />{address}</li>}
+            {gstin && <li><span className="font-medium text-brand-900">GSTIN</span> {gstin}</li>}
           </ul>
         </div>
       </div>

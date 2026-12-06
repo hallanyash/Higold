@@ -24,7 +24,7 @@ export default function ProductCard({ product, priority = false }) {
 
   return (
     <article className="group/card relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-card-border bg-white focus-within:ring-2 focus-within:ring-brand-navy focus-within:ring-offset-2 motion-safe:transition motion-safe:duration-200 motion-safe:ease-out [@media(hover:hover)]:hover:border-card-hover [@media(hover:hover)]:hover:shadow-[0_12px_30px_-12px_rgba(31,58,110,0.25)] [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5">
-      <div className="relative aspect-[4/3] overflow-hidden bg-card-surface">
+      <div className="relative aspect-[4/3] overflow-hidden bg-white">
         <ProductCardImage primary={images[0]} secondary={images[1]} alt={`${name}, ${category}`} priority={priority} />
         {badge && (
           <span className={`absolute left-3 top-3 rounded-full px-2.5 py-1 text-xs font-medium ${badge.tone}`}>{badge.text}</span>

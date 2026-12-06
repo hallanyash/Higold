@@ -41,7 +41,7 @@ export default function AboutPage() {
             <h1 className="showroom-title">About {site.name}</h1>
             <div aria-hidden="true" className="mt-5 h-0.5 w-10 bg-accent-500" />
             <p className="mt-6 max-w-prose text-base leading-relaxed text-stone-700 md:text-lg">
-              We offer furniture for living rooms, dining rooms, and workspaces. Our catalogue brings each piece’s photos and available specifications together so you can compare options before speaking with our team.
+              At {site.name}, we help you find furniture that fits the way you live and work. From coffee tables and sideboards to dining tables and office chairs, our catalogue lets you compare photos, dimensions, and available finishes before you decide. When a piece catches your eye, our New Delhi team is a WhatsApp message away to help with pricing, availability, and delivery.
             </p>
             <div className="mt-7">
               <Action href="/products" label="Explore products" />

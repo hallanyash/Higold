@@ -1,5 +1,5 @@
 import Header from "@/components/Header";
-import { productCategories } from "@/config/product-categories";
+import { storefrontProductCategories } from "@/config/product-categories";
 // import { getCategoryTree } from "@/lib/categories";
 
 export default function SiteHeader() {
@@ -14,5 +14,5 @@ export default function SiteHeader() {
   }
   */
 
-  return <Header categories={productCategories} />;
+  return <Header categories={storefrontProductCategories} />;
 }

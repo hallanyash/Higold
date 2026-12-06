@@ -27,7 +27,7 @@ export async function POST(request) {
 
   const result = contactEnquirySchema.safeParse(payload);
   if (!result.success) {
-    return reply({ error: "Check your name, email, phone number, and message, then try again." }, 400);
+    return reply({ error: "Enter your name and a valid phone number. Check any optional details you entered." }, 400);
   }
 
   try {

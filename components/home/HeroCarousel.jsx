@@ -1,7 +1,9 @@
 "use client";
 
 import Image, { getImageProps } from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
+
+const controlFocus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-black/50";
 
 function SlideImage({ slide, first }) {
   const props = {
@@ -38,6 +40,7 @@ function SlideImage({ slide, first }) {
 
 export default function HeroCarousel({ slides }) {
   const count = slides.length;
+  const carouselId = useId();
   const [position, setPosition] = useState({ active: 0, previous: 0 });
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -73,12 +76,20 @@ export default function HeroCarousel({ slides }) {
   }
 
   function handleKeyDown(event) {
-    if (count < 2 || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    const direction = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
+    const tab = event.target.closest('[role="tab"]');
+    if (count < 2 || (!direction && !(tab && ["Home", "End"].includes(event.key)))) return;
     event.preventDefault();
+    const next = direction ? (active + direction + count) % count : event.key === "Home" ? 0 : count - 1;
+
+    // Keep focus on the selected pagination tab during keyboard navigation.
+    if (tab) {
+      tab.parentElement.children[next]?.focus({ preventScroll: true });
+    }
     if (event.target.closest('[aria-roledescription="slide"]')) {
       event.currentTarget.focus({ preventScroll: true });
     }
-    select(active + (event.key === "ArrowLeft" ? -1 : 1));
+    select(next);
   }
 
   function handlePointerDown(event) {
@@ -105,7 +116,7 @@ export default function HeroCarousel({ slides }) {
       aria-roledescription="carousel"
       aria-label="Featured"
       tabIndex={count > 1 ? 0 : undefined}
-      className="focus-ring relative isolate h-[320px] touch-pan-y overflow-hidden bg-brand-900 md:h-[420px] lg:h-[590px]"
+      className="focus-ring relative isolate h-[380px] touch-pan-y overflow-hidden bg-brand-900 md:h-[420px] lg:h-[590px]"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -130,7 +141,8 @@ export default function HeroCarousel({ slides }) {
         return (
           <div
             key={index}
-            role="group"
+            id={`${carouselId}-slide-${index}`}
+            role={count > 1 ? "tabpanel" : "group"}
             aria-roledescription="slide"
             aria-label={`${index + 1} of ${count}`}
             aria-hidden={current ? undefined : true}
@@ -143,8 +155,8 @@ export default function HeroCarousel({ slides }) {
               <SlideImage slide={slide} first={index === 0} />
             )}
             {slide.title && (
-              <div className="relative flex h-full items-center bg-gradient-to-r from-black/75 via-black/45 to-black/15 pb-8 text-white md:to-transparent">
-                <div className="mx-auto w-full max-w-7xl px-6 md:px-24">
+              <div className={`relative flex h-full items-center bg-gradient-to-r from-black/75 via-black/45 to-black/15 text-white md:to-transparent ${count > 1 ? "pb-[72px] md:pb-8" : "pb-8"}`}>
+                <div className={`mx-auto w-full max-w-7xl md:px-24 ${count > 1 ? "px-[68px] [@media(pointer:coarse)]:max-md:px-[60px]" : "px-6"}`}>
                   <Title className="max-w-2xl text-balance font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.06] tracking-tight">
                     {slide.title}
                   </Title>
@@ -172,32 +184,37 @@ export default function HeroCarousel({ slides }) {
               type="button"
               aria-label={direction < 0 ? "Previous slide" : "Next slide"}
               onClick={() => select(active + direction)}
-              className={`focus-ring absolute top-1/2 z-20 hidden h-14 w-14 -translate-y-1/2 place-items-center rounded-full bg-black/30 text-white hover:bg-black/50 md:grid ${
-                direction < 0 ? "left-4" : "right-4"
+              className={`${controlFocus} absolute top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition duration-200 hover:bg-white/90 hover:text-[#1a1a1a] motion-safe:hover:scale-105 motion-safe:active:scale-95 motion-reduce:transition-none lg:h-14 lg:w-14 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 ${
+                direction < 0 ? "left-4 lg:left-6" : "right-4 lg:right-6"
               }`}
             >
-              <span aria-hidden="true" className={`h-3 w-3 border-r-2 border-t-2 ${direction < 0 ? "-rotate-[135deg]" : "rotate-45"}`} />
+              <svg aria-hidden="true" className="h-5 w-5 lg:h-6 lg:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d={direction < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
+              </svg>
             </button>
           ))}
-          <div className="absolute inset-x-0 bottom-2 z-20 flex justify-center">
+          <div role="tablist" aria-label="Choose a featured slide" className="absolute bottom-8 left-1/2 z-20 flex max-w-[calc(100%-2rem)] -translate-x-1/2 items-center overflow-x-auto rounded-full bg-black/20 px-3 py-2 backdrop-blur">
             {slides.map((_, index) => (
               <button
                 key={index}
                 type="button"
                 aria-label={`Go to slide ${index + 1}`}
-                aria-current={index === active}
+                role="tab"
+                aria-selected={index === active}
+                aria-controls={`${carouselId}-slide-${index}`}
+                tabIndex={index === active ? 0 : -1}
                 onClick={() => select(index)}
-                className="focus-ring grid h-8 w-8 place-items-center rounded-full"
+                className={`${controlFocus} group grid min-h-6 min-w-6 shrink-0 place-items-center rounded-full px-2`}
               >
-                <span className={`h-2.5 w-2.5 rounded-full ${
-                  index === active ? "scale-125 bg-white" : "bg-white/50"
+                <span className={`h-2 rounded-full transition-[width,background-color] duration-300 ease-in-out motion-reduce:transition-none ${
+                  index === active ? "w-8 bg-white" : "w-2 bg-white/50 group-hover:bg-white/90"
                 }`} />
               </button>
             ))}
           </div>
         </>
       )}
-      <p aria-live={autoplay ? "off" : "polite"} aria-atomic="true" className="sr-only">
+      <p aria-live="polite" aria-atomic="true" className="sr-only">
         Slide {active + 1} of {count}{slides[active].title ? `: ${slides[active].title}` : ""}
       </p>
     </section>

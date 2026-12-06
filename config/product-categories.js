@@ -36,6 +36,20 @@ export const productCategories = groups.map(([name, slug, children]) => ({
   children: children.map(([name, slug]) => ({ name, slug })),
 }));
 
+const storefrontCategorySlugs = new Set([
+  "coffee-tables", "side-corner-tables", "tv-units",
+  "dining-tables", "sideboards",
+  "office-chairs", "desks", "bookcases",
+  "entryway-cabinets", "chests-of-drawers", "tall-cabinets",
+]);
+
+export const storefrontProductCategories = productCategories
+  .map((category) => ({
+    ...category,
+    children: category.children.filter(({ slug }) => storefrontCategorySlugs.has(slug)),
+  }))
+  .filter(({ slug, children }) => storefrontCategorySlugs.has(slug) || children.length > 0);
+
 export function findProductCategory(slug) {
   return productCategories.find((category) => category.slug === slug)
     ?? productCategories.flatMap((category) => category.children).find((child) => child.slug === slug);

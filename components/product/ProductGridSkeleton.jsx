@@ -7,7 +7,7 @@ export default function ProductGridSkeleton() {
       <div aria-hidden="true" className={productGridClass}>
         {Array.from({ length: 8 }, (_, index) => (
           <div key={index} className="flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-white">
-            <div className="aspect-[4/3] bg-card-skeleton motion-safe:animate-pulse" />
+            <div className="aspect-[4/3] bg-white" />
             <div className="flex flex-1 flex-col p-3 sm:p-4 md:p-5">
               <div className="h-4 w-2/5 rounded bg-card-skeleton motion-safe:animate-pulse" />
               <div className="mt-1 min-h-[2.75rem] space-y-1.5 pt-1 md:min-h-[2.9375rem]">

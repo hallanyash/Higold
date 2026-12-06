@@ -1,7 +1,7 @@
 import Link from "next/link";
 import ProductCard from "./ProductCard";
 
-export const productGridClass = "grid grid-cols-2 items-stretch gap-3 sm:gap-4 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4";
+export const productGridClass = "grid grid-cols-1 items-stretch gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4";
 
 export default function ProductGrid({ products }) {
   if (!products.length) {

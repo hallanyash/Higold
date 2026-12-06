@@ -45,16 +45,16 @@ export default function ContactForm() {
           <input name="name" autoComplete="name" required maxLength={120} className={inputClass} />
         </label>
         <label className="text-sm font-semibold text-brand-900">
-          Email
-          <input name="email" type="email" autoComplete="email" required maxLength={200} className={inputClass} />
+          Phone
+          <input name="phone" type="tel" autoComplete="tel" required maxLength={30} className={inputClass} />
         </label>
         <label className="text-sm font-semibold text-brand-900 sm:col-span-2">
-          Phone <span className="font-normal text-stone-600">(optional)</span>
-          <input name="phone" type="tel" autoComplete="tel" maxLength={30} className={inputClass} />
+          Email <span className="font-normal text-stone-600">(optional)</span>
+          <input name="email" type="email" autoComplete="email" maxLength={200} className={inputClass} />
         </label>
         <label className="text-sm font-semibold text-brand-900 sm:col-span-2">
-          Message
-          <textarea name="message" rows={5} required maxLength={2000} className={inputClass} />
+          Message <span className="font-normal text-stone-600">(optional)</span>
+          <textarea name="message" rows={5} maxLength={2000} className={inputClass} />
         </label>
       </div>
       <button type="submit" disabled={pending} className="focus-ring showroom-action mt-5 w-full disabled:opacity-60 sm:w-auto">

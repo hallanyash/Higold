@@ -67,7 +67,11 @@ export const home = {
       { src: "/placeholders/factory-2.webp", alt: "Illustrative upholstery bench with fabric samples" },
       { src: "/placeholders/factory-3.webp", alt: "Illustrative workshop with finished cabinets" },
     ],
-    button: { href: "/factory-show", label: "View factory show" },
+  },
+  craftGallery: {
+    title: "Furniture Craftsmanship",
+    text: "Illustrative workshop photos highlighting woodworking, upholstery and furniture assembly.",
+    button: { href: "/products", label: "Explore our furniture" },
   },
   catalogue: {
     title: "Furniture Catalogues",

@@ -2,10 +2,8 @@
 import CategoryGrid from "@/components/home/CategoryGrid";
 import FeaturedProducts from "@/components/home/FeaturedProducts";
 import AboutStrip from "@/components/home/AboutStrip";
-import FactoryShowPreview from "@/components/home/FactoryShowPreview";
+import FurnitureCraftGallery from "@/components/home/FurnitureCraftGallery";
 import CatalogueDownloadCTA from "@/components/home/CatalogueDownloadCTA";
-import AgentCTA from "@/components/home/AgentCTA";
-import LatestNews from "@/components/home/LatestNews";
 import ContactCTA from "@/components/home/ContactCTA";
 import { home, placeholderSlides } from "@/config/home";
 import { site } from "@/config/site";
@@ -77,10 +75,8 @@ export default async function HomePage() {
       <CategoryGrid categories={categories} />
       <FeaturedProducts products={featured.value ?? []} unavailable={featured.status === "rejected"} />
       <AboutStrip />
-      <FactoryShowPreview />
+      <FurnitureCraftGallery />
       <CatalogueDownloadCTA />
-      <AgentCTA />
-      <LatestNews />
       <ContactCTA />
     </>
   );
