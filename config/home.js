@@ -29,7 +29,7 @@ export const placeholderSlides = [
 ];
 
 export const home = {
-  title: "Furniture Catalogue",
+  title: "Higold Out Door Furniture",
   description: "Explore furniture for the bedroom, living room, dining room and office. Browse product details and enquire on WhatsApp.",
   categories: {
     title: "Our Products",

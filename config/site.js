@@ -1,4 +1,7 @@
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/+$/, "");
+const defaultSiteUrl = process.env.NODE_ENV === "production"
+  ? "https://higoldoutdoorfurniture.in"
+  : "http://localhost:3000";
+const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl).replace(/\/+$/, "");
 
 export const site = {
   name: "Higold Furniture",
