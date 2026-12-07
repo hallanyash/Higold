@@ -36,11 +36,11 @@ export const home = {
     button: { href: "/products", label: "View all products" },
     items: [
       { slug: "bedroom", name: "Bedroom", src: "/placeholders/category-bedroom.webp", alt: "Oak bedside table beside an upholstered bed" },
-      { slug: "living-room", name: "Living Room", src: "/placeholders/hero-1.webp", alt: "A sofa and oak coffee table in a living room" },
-      { slug: "dining-room", name: "Dining Room", src: "/placeholders/hero-2.webp", alt: "Walnut dining table and upholstered chairs" },
+      { slug: "living-room", name: "Living Room", src: "/placeholders/category-living-room.webp", alt: "A sofa and oak coffee table in a living room" },
+      { slug: "dining-room", name: "Dining Room", src: "/placeholders/category-dining-room.webp", alt: "Walnut dining table and upholstered chairs" },
       { slug: "office", name: "Office", src: "/placeholders/category-office.webp", alt: "Office chair and oak desk in a study" },
       { slug: "entryway", name: "Entryway", src: "/placeholders/category-entryway.webp", alt: "Console table in a modern entryway" },
-      { slug: "outdoor", name: "Outdoor Furniture", src: "/placeholders/hero-3.webp", alt: "Lounge seating on a covered terrace" },
+      { slug: "outdoor", name: "Outdoor Furniture", src: "/placeholders/category-outdoor.webp", alt: "Lounge seating on a covered terrace" },
     ],
   },
   featured: {
@@ -76,7 +76,7 @@ export const home = {
   catalogue: {
     title: "Furniture Catalogues",
     text: "Browse our collections and check for downloadable catalogues.",
-    button: { href: "/downloads", label: "View downloads" },
+    button: { href: "/downloads", label: "Download catalogues" },
   },
   agent: {
     title: "Become an Agent",

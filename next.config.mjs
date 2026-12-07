@@ -1,5 +1,8 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    turbopackPluginRuntimeStrategy: 'workerThreads',
+  },
   poweredByHeader: false,
   serverExternalPackages: ["mongoose", "cloudinary"],
   images: {

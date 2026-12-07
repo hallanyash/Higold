@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 
 const sizes = "(min-width:1280px) 25vw, (min-width:768px) 33vw, 50vw";
-const imageClass = "object-contain p-2 sm:p-4 motion-safe:transition-[opacity,transform] motion-safe:duration-300";
+const imageClass = "h-full w-full max-w-full object-contain object-center motion-safe:transition-opacity motion-safe:duration-300";
 
 function MissingImage() {
   return (
@@ -35,10 +35,7 @@ export default function ProductCardImage({ primary, secondary, alt, priority }) 
         preload={priority}
         loading={priority ? undefined : "lazy"}
         onError={() => setImageFailed(true)}
-        className={`${imageClass} ${
-          secondaryReady ? "[@media(hover:hover)]:md:group-hover/card:opacity-0"
-            : secondary ? "" : "[@media(hover:hover)]:md:motion-safe:group-hover/card:scale-[1.04]"
-        }`}
+        className={`${imageClass} ${secondaryReady ? "[@media(hover:hover)]:md:group-hover/card:opacity-0" : ""}`}
       />
       {secondary && (
         <Image
