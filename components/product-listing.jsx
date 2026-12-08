@@ -4,7 +4,8 @@ import ProductGrid from "@/components/product/ProductGrid";
 import ProductGridSkeleton from "@/components/product/ProductGridSkeleton";
 import { getProductPage } from "@/lib/products";
 
-const PAGE_SIZE = 25;
+const ALL_PRODUCTS_PAGE_SIZE = 24;
+const FILTERED_PAGE_SIZE = 25;
 const linkClass = "focus-ring inline-flex min-h-11 items-center rounded-full border border-showroom-line bg-white px-4 py-2 text-sm font-semibold text-brand-900 hover:border-brand-300 hover:bg-brand-50";
 
 function getPageNumbers(page, pageCount) {
@@ -20,7 +21,8 @@ async function ProductResults({ requestedPage, categorySlugs, query, baseHref })
   let catalogue;
 
   try {
-    catalogue = await getProductPage(requestedPage, PAGE_SIZE, categorySlugs, query);
+    const pageSize = baseHref === "/products" ? ALL_PRODUCTS_PAGE_SIZE : FILTERED_PAGE_SIZE;
+    catalogue = await getProductPage(requestedPage, pageSize, categorySlugs, query);
   } catch (error) {
     console.error("[products] catalogue unavailable:", error?.message || error);
     return <p className="showroom-panel p-8 text-center text-muted">The catalogue is temporarily unavailable.</p>;

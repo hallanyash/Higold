@@ -1,11 +1,10 @@
 "use client";
 
-import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
+import { publicSiteUrl } from "@/config/site";
 import { buildLeadMessage, buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const number = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || "";
-const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
 
 const styles = {
   solid: "bg-whatsapp-solid text-white shadow-sm hover:bg-whatsapp-hover active:bg-whatsapp-pressed",
@@ -19,12 +18,9 @@ export default function InterestedButton({
   size = "md",
   fullWidth = true,
 }) {
-  const pathname = usePathname() || "/";
   const [logging, setLogging] = useState(false);
   const activeTimer = useRef(null);
-  const pageUrl = siteUrl ? `${siteUrl}${pathname}` : pathname;
-  const productPath = `/products/${product.slug}`;
-  const productUrl = pathname === productPath ? pageUrl : `${siteUrl || "http://localhost:3000"}${productPath}`;
+  const productUrl = `${publicSiteUrl}/products/${product.slug}`;
   const sku = variant?.sku || "";
   const name = product.displayName || product.nameEn;
   const message = buildLeadMessage({ name: product.nameEn, sku, url: productUrl });

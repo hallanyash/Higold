@@ -1,5 +1,7 @@
+export const publicSiteUrl = "https://higoldoutdoorfurniture.in";
+
 const defaultSiteUrl = process.env.NODE_ENV === "production"
-  ? "https://higoldoutdoorfurniture.in"
+  ? publicSiteUrl
   : "http://localhost:3000";
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || defaultSiteUrl).replace(/\/+$/, "");
 

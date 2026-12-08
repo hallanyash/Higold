@@ -63,7 +63,8 @@ async function findLocalImages(products, imagesDir) {
       if (!file?.isFile() || file.size < 1 || file.size > 10_000_000) {
         throw new Error(`Expected a JPEG under 10 MB at ${imagePath}`);
       }
-      pending.push({ imagePath, variant, publicId: `catalogue/${product.slug}/${variant.sku}` });
+      const assetName = variant.imageRevision ? `${variant.sku}-${variant.imageRevision}` : variant.sku;
+      pending.push({ imagePath, variant, publicId: `catalogue/${product.slug}/${assetName}` });
     }
   }
   return pending;
