@@ -5,6 +5,10 @@ const nextConfig = {
   },
   poweredByHeader: false,
   serverExternalPackages: ["mongoose", "cloudinary"],
+  outputFileTracingIncludes: {
+    "/downloads": ["./HIGOLD Beside Catalog.pdf"],
+    "/api/catalogue-download": ["./HIGOLD Beside Catalog.pdf"],
+  },
   images: {
     loader: "custom",
     loaderFile: "./lib/image-loader.js",

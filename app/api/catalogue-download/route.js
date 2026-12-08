@@ -4,11 +4,13 @@ import { catalogues } from "@/config/catalogue-downloads";
 import { getCatalogueFile, normaliseDownloadPhone } from "@/lib/catalogue-downloads";
 import connectDB from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
+import { contactEnquirySchema } from "@/lib/validators";
 import CatalogueDownloadLead from "@/models/CatalogueDownloadLead";
 
 export const runtime = "nodejs";
 
 const cacheHeaders = { "Cache-Control": "private, no-store" };
+const downloadDetailsSchema = contactEnquirySchema.pick({ name: true, message: true });
 
 function error(message, status) {
   return Response.json({ error: message }, { status, headers: cacheHeaders });
@@ -32,6 +34,12 @@ export async function POST(request) {
   const phone = normaliseDownloadPhone(payload.phone);
   if (!phone) return error("Enter a valid mobile number. Use a country code for numbers outside India.", 400);
 
+  const details = downloadDetailsSchema.safeParse(payload);
+  if (!details.success) {
+    const field = details.error.issues[0]?.path[0];
+    return error(field === "name" ? "Enter your name (up to 120 characters)." : "Enter a message of up to 2,000 characters or leave it blank.", 400);
+  }
+
   const file = await getCatalogueFile(catalogue.slug);
   if (!file) return error("This catalogue is not available yet.", 404);
 
@@ -40,7 +48,12 @@ export async function POST(request) {
     handle = await open(file);
     const { size } = await handle.stat();
     await connectDB();
-    await CatalogueDownloadLead.create({ phone, catalogue: catalogue.slug });
+    await CatalogueDownloadLead.create({
+      name: details.data.name,
+      phone,
+      message: details.data.message || undefined,
+      catalogue: catalogue.slug,
+    });
 
     return new Response(Readable.toWeb(handle.createReadStream()), {
       headers: {

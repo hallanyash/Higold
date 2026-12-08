@@ -60,8 +60,6 @@ export const home = {
     button: { href: "/about", label: "Learn more" },
   },
   factory: {
-    title: "Factory Show",
-    text: "Illustrative workshop photos. Client factory photography will be added when available.",
     images: [
       { src: "/placeholders/factory-1.webp", alt: "Illustrative woodworking assembly bench" },
       { src: "/placeholders/factory-2.webp", alt: "Illustrative upholstery bench with fabric samples" },
@@ -77,20 +75,6 @@ export const home = {
     title: "Furniture Catalogues",
     text: "Browse our collections and check for downloadable catalogues.",
     button: { href: "/downloads", label: "Download catalogues" },
-  },
-  agent: {
-    title: "Become an Agent",
-    text: "Interested in representing our furniture collection? Get in touch to discuss working together.",
-    button: { href: "/become-an-agent", label: "Agent enquiries" },
-  },
-  news: {
-    title: "Latest News",
-    items: [
-      { slug: "browse-by-room", title: "Browse furniture by room", date: "2026-12-04", excerpt: "Find pieces by room and narrow the catalogue to the furniture type you need." },
-      { slug: "search-by-sku", title: "Find a product by SKU", date: "2026-12-04", excerpt: "Already have a product code? Enter its public SKU in the catalogue search to find the listing." },
-      { slug: "send-an-enquiry", title: "Enquire about a product on WhatsApp", date: "2026-12-04", excerpt: "Open a product page and select your preferred variant before starting a conversation." },
-    ],
-    button: { href: "/news", label: "View all news" },
   },
   contact: {
     title: "Chat with Us on WhatsApp",

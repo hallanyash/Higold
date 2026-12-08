@@ -21,7 +21,7 @@ export default async function DownloadsPage() {
           <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />
           <p className="mt-5 leading-relaxed text-stone-600">
             {availability.some(Boolean)
-              ? "Enter your mobile number to download an available catalogue. We save your number with the catalogue you select."
+              ? "Choose an available catalogue and enter your name and mobile number to download it."
               : "PDF copies of these four collections will be available here once published."}
           </p>
         </div>

@@ -4,6 +4,7 @@ export const catalogues = [
     name: "Bedside & Dressing Tables",
     description: "Bedside storage and dressing tables.",
     image: "/placeholders/category-bedroom.webp",
+    bundledPdf: "HIGOLD Beside Catalog.pdf",
   },
   {
     slug: "wood-furniture",
