@@ -1,3 +1,5 @@
+import { catalogueTitle } from "./catalogue-downloads.js";
+
 export const placeholderSlides = [
   {
     title: "Original design, reliable quality",
@@ -72,15 +74,28 @@ export const home = {
     button: { href: "/products", label: "Explore our furniture" },
   },
   catalogue: {
-    title: "Furniture Catalogues",
-    text: "Browse our collections and check for downloadable catalogues.",
-    button: { href: "/downloads", label: "Download catalogues" },
+    title: catalogueTitle,
+    text: "Download PDF catalogues for beds, wood furniture, office chairs and sofas.",
+    button: { href: "/downloads", label: "View catalogues" },
+    note: "Free PDFs, updated for 2026",
   },
   contact: {
     title: "Chat with Us on WhatsApp",
     text: "Ask our team about a product, a finish or the dimensions you need.",
     greeting: "Hello, I’d like to know more about your furniture catalogue.",
     label: "Open WhatsApp",
+    sectionId: "whatsapp-enquiry",
+    responseTime: "Typically replies within 1 hour",
+    hours: "Mon-Sat, 10am-7pm",
+    quickStarts: [
+      { label: "Ask about a product", message: "Hello, I have a question about a product in your furniture catalogue." },
+      { label: "Request dimensions", message: "Hello, could you share the dimensions of a product from your catalogue?" },
+      { label: "Get a quote", message: "Hello, I'd like a quote for a product from your furniture catalogue." },
+    ],
+    chatPreview: [
+      "Hi! Could you share the dimensions of this sofa?",
+      "Of course. Send us the product link and we can help.",
+    ],
     fallback: { href: "/contact", label: "Contact us" },
   },
 };

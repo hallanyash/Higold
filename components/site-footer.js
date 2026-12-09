@@ -1,18 +1,12 @@
 ﻿import Link from "next/link";
 import Image from "next/image";
 import logo from "@/app/logo.webp";
+import { footer } from "@/config/footer";
 import { home } from "@/config/home";
-import { storefrontProductCategories } from "@/config/product-categories";
 import { site } from "@/config/site";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
-
-const footerLinks = [
-  { href: "/about", label: "About us" },
-  { href: "/downloads", label: "Catalogue downloads" },
-  { href: "/contact", label: "Contact Us" },
-];
 
 const linkClass = "focus-ring rounded hover:text-brand-700 hover:underline";
+const headingClass = "text-lg font-semibold text-brand-900";
 const contactLinkClass = `${linkClass} inline-flex max-w-full items-center gap-2`;
 const iconClass = "size-4 shrink-0 text-brand-900";
 const whatsappIconClass = "size-4 shrink-0 bg-whatsapp-solid [mask:url(https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/icons/whatsapp.svg)_center/contain_no-repeat]";
@@ -26,44 +20,62 @@ function MailIcon() {
   );
 }
 
+function LinkColumn({ heading, links }) {
+  return (
+    <nav aria-label={`Footer ${heading.toLowerCase()} links`}>
+      <h2 className={headingClass}>{heading}</h2>
+      <ul className="mt-3 space-y-2">
+        {links.filter(({ href }) => href).map(({ href, label }) => (
+          <li key={label}><Link href={href} prefetch={false} className={linkClass}>{label}</Link></li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+const socialPaths = {
+  instagram: "M8 2h8a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6Zm4 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10Zm6-1h.01",
+  facebook: "M14 22v-9h3l.5-4H14V7c0-1 .4-2 2-2h2V2h-3c-3 0-5 2-5 5v2H7v4h3v9",
+  youtube: "M3 8a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v8a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V8Zm7 1 5 3-5 3V9Z",
+};
+
 export default function SiteFooter() {
-  const whatsapp = site.whatsappNumber
-    ? buildWhatsAppUrl(site.whatsappNumber, home.contact.greeting)
-    : null;
+  const whatsappNumber = site.whatsappNumber.replace(/\D/g, "");
+  const whatsapp = whatsappNumber ? `https://wa.me/${whatsappNumber}` : null;
   const { address, email, phones, gstin } = site.contact;
+  const directions = address ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}` : null;
+  const social = footer.social.filter(({ href }) => href.trim());
+  const legal = footer.legal.filter(({ href }) => href);
 
   return (
     <footer className="border-t border-showroom-line bg-showroom-canvas">
-      <div className="showroom-shell grid gap-8 py-12 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr]">
-        <div>
+      <div className="showroom-shell grid gap-8 py-12 text-[15px] text-stone-700 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1.5fr]">
+        <div className="order-2 lg:order-none">
           <Link href="/" className="focus-ring inline-flex max-w-full rounded">
             <Image src={logo} alt={site.name} unoptimized className="h-auto w-36 sm:w-40" />
           </Link>
-          <p className="mt-3 max-w-xs text-sm leading-relaxed text-stone-600">{home.description}</p>
+          <p className="mt-3 max-w-xs leading-relaxed">{footer.tagline}</p>
+          {social.length > 0 && (
+            <ul className="mt-4 flex flex-wrap gap-2">
+              {social.map(({ label, icon, href }) => (
+                <li key={icon}>
+                  <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} className={`${linkClass} inline-flex size-11 items-center justify-center rounded-full border border-showroom-line text-brand-900`}>
+                    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+                      <path d={socialPaths[icon]} />
+                    </svg>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
-        <nav aria-label="Footer product categories">
-          <h2 className="font-semibold text-brand-900">Products</h2>
-          <ul className="mt-3 space-y-2 text-sm text-stone-600">
-            {storefrontProductCategories.map(({ name, slug }) => (
-              <li key={slug}><Link href={`/products/category/${slug}`} prefetch={false} className={linkClass}>{name}</Link></li>
-            ))}
-            <li><Link href="/products" prefetch={false} className={linkClass}>All products</Link></li>
-          </ul>
-        </nav>
+        <div className="order-3 lg:order-none"><LinkColumn heading="Products" links={footer.products} /></div>
+        <div className="order-4 lg:order-none"><LinkColumn heading="Company" links={footer.company} /></div>
 
-        <nav aria-label="Footer company links">
-          <h2 className="font-semibold text-brand-900">Company</h2>
-          <ul className="mt-3 space-y-2 text-sm text-stone-600">
-            {footerLinks.map(({ href, label }) => (
-              <li key={href}><Link href={href} className={linkClass}>{label}</Link></li>
-            ))}
-          </ul>
-        </nav>
-
-        <div className="min-w-0">
-          <h2 className="font-semibold text-brand-900">Contact</h2>
-          <ul className="mt-3 space-y-2 break-words text-sm text-stone-600">
+        <div className="order-1 min-w-0 lg:order-none">
+          <h2 className={headingClass}>Contact</h2>
+          <ul className="mt-3 space-y-2 break-words">
             {whatsapp && (
               <li>
                 <a href={whatsapp} target="_blank" rel="noopener noreferrer" className={contactLinkClass}>
@@ -95,13 +107,27 @@ export default function SiteFooter() {
                 </a>
               </li>
             ))}
-            {address && <li><span className="font-medium text-brand-900">Warehouse</span><br />{address}</li>}
-            {gstin && <li><span className="font-medium text-brand-900">GSTIN</span> {gstin}</li>}
+            {phones.length > 0 && home.contact.hours && <li className="pl-6 text-sm">{home.contact.hours}</li>}
+            {address && (
+              <li>
+                <span className="block font-semibold text-brand-900">Warehouse</span>
+                <span>{address}</span>
+                <a href={directions} target="_blank" rel="noopener noreferrer" className={`${linkClass} mt-1 block w-fit font-semibold text-brand-900 underline underline-offset-4`}>Get directions</a>
+              </li>
+            )}
+            {gstin && <li><span className="block text-xs font-medium text-stone-600">GSTIN</span><span>{gstin}</span></li>}
           </ul>
         </div>
       </div>
       <div className="border-t border-showroom-line bg-footer">
-        <p className="showroom-shell py-4 text-xs text-muted">&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+        <div className="showroom-shell flex flex-wrap items-center justify-between gap-3 pb-20 pt-4 text-sm text-stone-700 lg:pb-5">
+          <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          {legal.length > 0 && (
+            <nav aria-label="Footer legal links" className="flex flex-wrap gap-4">
+              {legal.map(({ href, shortLabel }) => <Link key={shortLabel} href={href} className={linkClass}>{shortLabel}</Link>)}
+            </nav>
+          )}
+        </div>
       </div>
     </footer>
   );

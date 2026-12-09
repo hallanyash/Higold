@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import ButtonIcon from "@/components/ButtonIcon";
 
 export default function ProductError({ reset }) {
   return (
@@ -16,8 +17,9 @@ export default function ProductError({ reset }) {
         <button
           type="button"
           onClick={() => reset()}
-          className="focus-ring showroom-action"
+          className="focus-ring showroom-action gap-2"
         >
+          <ButtonIcon name="retry" />
           Try again
         </button>
         <Link

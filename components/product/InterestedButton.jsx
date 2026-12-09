@@ -37,7 +37,6 @@ export default function InterestedButton({
       const body = JSON.stringify({
         productId: product.id,
         sku,
-        page: window.location.href,
       });
 
       if (navigator.sendBeacon) {

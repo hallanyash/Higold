@@ -1,8 +1,9 @@
 import { open } from "node:fs/promises";
 import { Readable } from "node:stream";
 import { catalogues } from "@/config/catalogue-downloads";
-import { getCatalogueFile, normaliseDownloadPhone } from "@/lib/catalogue-downloads";
-import connectDB from "@/lib/db";
+import { getCatalogueFile } from "@/lib/catalogue-downloads";
+import { normaliseIndianMobile } from "@/lib/phone";
+import { readJsonRequest } from "@/lib/api-request";
 import { rateLimit } from "@/lib/rate-limit";
 import { contactEnquirySchema } from "@/lib/validators";
 import CatalogueDownloadLead from "@/models/CatalogueDownloadLead";
@@ -12,27 +13,19 @@ export const runtime = "nodejs";
 const cacheHeaders = { "Cache-Control": "private, no-store" };
 const downloadDetailsSchema = contactEnquirySchema.pick({ name: true, message: true });
 
-function error(message, status) {
-  return Response.json({ error: message }, { status, headers: cacheHeaders });
+function error(message, status, headers = {}) {
+  return Response.json({ error: message }, { status, headers: { ...cacheHeaders, ...headers } });
 }
 
 export async function POST(request) {
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0].trim()
-    || request.headers.get("x-real-ip") || "unknown";
-  if (!rateLimit(`catalogue-download:${ip}`, 8, 60_000).success) {
-    return error("Too many requests. Try again in a minute.", 429);
-  }
+  const { payload, status, error: requestError } = await readJsonRequest(request);
+  if (status) return error(requestError, status);
 
-  if (request.headers.get("content-type")?.split(";")[0].trim() !== "application/json") {
-    return error("Unsupported request format.", 415);
-  }
-  const payload = await request.json().catch(() => null);
-  if (!payload) return error("Invalid request.", 400);
   const catalogue = catalogues.find(({ slug }) => slug === payload?.catalogue);
   if (!catalogue) return error("Catalogue not found.", 404);
 
-  const phone = normaliseDownloadPhone(payload.phone);
-  if (!phone) return error("Enter a valid mobile number. Use a country code for numbers outside India.", 400);
+  const phone = normaliseIndianMobile(payload.phone);
+  if (!phone) return error("Enter a valid 10-digit Indian mobile number, optionally starting with +91.", 400);
 
   const details = downloadDetailsSchema.safeParse(payload);
   if (!details.success) {
@@ -45,9 +38,12 @@ export async function POST(request) {
 
   let handle;
   try {
+    const limit = await rateLimit(request, "catalogue-download");
+    if (!limit.success) {
+      return error("Too many requests. Try again in a minute.", 429, { "Retry-After": String(limit.retryAfter) });
+    }
     handle = await open(file);
     const { size } = await handle.stat();
-    await connectDB();
     await CatalogueDownloadLead.create({
       name: details.data.name,
       phone,

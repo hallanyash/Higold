@@ -99,7 +99,7 @@ export default function AboutPage() {
         <p className="mx-auto mt-5 max-w-xl text-brand-50">Have a question about dimensions, finishes, or delivery?</p>
         <div className="mt-6">
           {whatsapp
-            ? <Action href={whatsapp} label="Chat on WhatsApp" inverse external />
+            ? <Action href={whatsapp} label="Chat on WhatsApp" icon="whatsapp" inverse external />
             : <Action href="/contact" label="Contact us" inverse />}
         </div>
       </Section>

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import ButtonIcon from "@/components/ButtonIcon";
 
 export function Section({ id, className = "", children }) {
   return (
@@ -19,16 +20,18 @@ export function Heading({ children, inverse = false }) {
   );
 }
 
-export function Action({ href, label, inverse = false, external = false }) {
-  const className = inverse
+export function Action({ href, label, icon, inverse = false, external = false }) {
+  const actionClass = inverse
     ? "focus-ring inline-flex min-h-11 items-center justify-center rounded-lg bg-accent-500 px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-accent-400 motion-safe:transition-colors"
     : "focus-ring showroom-action";
+  const className = icon ? `${actionClass} gap-2` : actionClass;
+  const content = <>{icon && <ButtonIcon name={icon} />}{label}</>;
 
   if (external) {
-    return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{label}</a>;
+    return <a href={href} target="_blank" rel="noopener noreferrer" className={className}>{content}</a>;
   }
 
-  return <Link href={href} prefetch={false} className={className}>{label}</Link>;
+  return <Link href={href} prefetch={false} className={className}>{content}</Link>;
 }
 
 export function CallToAction({ content, className, inverse = false, external = false }) {

@@ -1,5 +1,9 @@
 import { NextResponse } from "next/server";
-import connectDB from "@/lib/db";
+import { readJsonRequest } from "@/lib/api-request";
+import { publicSiteUrl } from "@/config/site";
+import { publishedProducts } from "@/lib/products";
+import Product from "@/models/Product";
+import Variant from "@/models/Variant";
 import Lead from "@/models/Lead";
 import { leadSchema, zodErrors } from "@/lib/validators";
 import { rateLimit } from "@/lib/rate-limit";
@@ -7,33 +11,16 @@ import { rateLimit } from "@/lib/rate-limit";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-function clientIp(request) {
-  const forwarded = request.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") || "unknown";
-}
-
-function noStore(body, status = 200) {
+function noStore(body, status = 200, headers = {}) {
   return NextResponse.json(body, {
     status,
-    headers: { "Cache-Control": "no-store" },
+    headers: { "Cache-Control": "no-store", ...headers },
   });
 }
 
 export async function POST(request) {
-  const ip = clientIp(request);
-  const limit = rateLimit(`leads:${ip}`, 6, 60_000);
-
-  if (!limit.success) {
-    return noStore({ ok: false, error: "Too many requests. Please try again shortly." }, 429);
-  }
-
-  let payload;
-  try {
-    payload = await request.json();
-  } catch {
-    return noStore({ ok: false, error: "Invalid request." }, 400);
-  }
+  const { payload, status, error } = await readJsonRequest(request);
+  if (status) return noStore({ ok: false, error }, status);
 
   const parsed = leadSchema.safeParse(payload);
   if (!parsed.success) {
@@ -41,16 +28,25 @@ export async function POST(request) {
   }
 
   try {
-    await connectDB();
+    const limit = await rateLimit(request, "leads");
+    if (!limit.success) {
+      return noStore({ ok: false, error: "Too many requests. Please try again shortly." }, 429, { "Retry-After": String(limit.retryAfter) });
+    }
+    const { productId, sku } = parsed.data;
+    const [product, variant] = await Promise.all([
+      Product.findOne({ ...publishedProducts, _id: productId }).select("slug").lean(),
+      Variant.exists({ product: productId, sku }),
+    ]);
+    if (!product || !variant) return noStore({ ok: false, error: "Product option not found." }, 400);
     await Lead.create({
       product: parsed.data.productId,
       sku: parsed.data.sku,
-      page: parsed.data.page,
+      page: new URL("/products/" + encodeURIComponent(product.slug), publicSiteUrl).href,
     });
 
     return noStore({ ok: true }, 201);
   } catch (error) {
-    console.error("[leads] failed to record lead:", error?.message || error);
+    console.error("[leads] failed to record lead:", error?.name);
     return noStore({ ok: false, error: "Unable to record enquiry." }, 500);
   }
 }

@@ -1,9 +1,38 @@
+"use client";
+
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { home } from "@/config/home";
 import { site } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 export default function FloatingWhatsApp() {
+  const pathname = usePathname();
+  const [sectionVisible, setSectionVisible] = useState(false);
+
+  useEffect(() => {
+    if (pathname !== "/" || !site.whatsappNumber || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(([entry]) => setSectionVisible(entry.isIntersecting));
+    const findSection = () => {
+      const section = document.getElementById(home.contact.sectionId);
+      if (!section) return false;
+      observer.observe(section);
+      return true;
+    };
+    const waitForSection = new MutationObserver(() => {
+      if (findSection()) waitForSection.disconnect();
+    });
+    if (!findSection()) waitForSection.observe(document.body, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      waitForSection.disconnect();
+    };
+  }, [pathname]);
+
   if (!site.whatsappNumber) return null;
+  if (pathname === "/" && sectionVisible) return null;
 
   return (
     <a

@@ -260,7 +260,7 @@ Production notes:
 
 - Set `NEXT_PUBLIC_SITE_URL` to the live HTTPS origin so canonical URLs, JSON-LD, future sitemap entries and WhatsApp messages are correct.
 - `NEXT_PUBLIC_*` changes require a rebuild.
-- The lead rate limiter is per Node process. It is sufficient for a single Hostinger instance; for multiple instances or stricter limits, add an edge/WAF rule or a shared store later.
+- Contact, lead, and catalogue download requests share MongoDB-backed rate limits across processes. The deployment database user needs permission to create and update the `api_rate_limits` collection and create its TTL index. Leave `TRUST_HOSTINGER_REAL_IP=false` until Hostinger confirms that the proxy overwrites `X-Real-IP` and direct origin access is blocked. Site-wide limits apply with either setting.
 - ISR is enabled with a 300-second revalidate window on the home and product pages. New catalogue changes appear within five minutes, or immediately after a redeploy.
 - Keep `.env`, `data/`, `node_modules/` and `.next/` out of the deployed archive.
 

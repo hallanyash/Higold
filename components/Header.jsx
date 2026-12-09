@@ -10,6 +10,7 @@ import { storefrontProductCategories as fallbackProductCategories } from "@/conf
 import { site } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import ProductMegaMenu from "./ProductMegaMenu";
+import ButtonIcon from "./ButtonIcon";
 
 const CLOSE_DELAY = 150;
 const VIEWPORT_MARGIN = 16;
@@ -25,8 +26,9 @@ function CatalogueRequestLink({ onClick }) {
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
-      className="focus-ring inline-flex min-h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand-700 px-3 text-sm font-semibold text-white hover:bg-brand-800 motion-safe:transition-colors sm:px-4"
+      className="focus-ring inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand-700 px-3 text-sm font-semibold text-white hover:bg-brand-800 motion-safe:transition-colors sm:px-4"
     >
+      <ButtonIcon name="whatsapp" />
       {catalogueRequest.label}
     </a>
   );

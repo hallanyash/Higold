@@ -20,11 +20,11 @@ function errorDetails(error) {
   };
 }
 
-export async function GET() {
+async function checkDatabase() {
   try {
     await connectDB();
     await mongoose.connection.db.admin().ping();
-    return healthResponse({ ok: true, database: "connected" });
+    return true;
   } catch (error) {
     const servers = error?.reason?.servers;
     console.error("[health] database check failed:", JSON.stringify({
@@ -43,6 +43,21 @@ export async function GET() {
           }))
         : undefined,
     }));
-    return healthResponse({ ok: false, database: "unavailable" }, 503);
+    return false;
   }
+}
+
+let cachedStatus;
+let expiresAt = 0;
+let pendingCheck;
+
+export async function GET() {
+  if (Date.now() >= expiresAt) {
+    pendingCheck ??= checkDatabase().then((connected) => {
+      cachedStatus = connected;
+      expiresAt = Date.now() + 15_000;
+    }).finally(() => { pendingCheck = undefined; });
+    await pendingCheck;
+  }
+  return healthResponse({ ok: cachedStatus, database: cachedStatus ? "connected" : "unavailable" }, cachedStatus ? 200 : 503);
 }

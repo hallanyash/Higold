@@ -1,3 +1,5 @@
+import { catalogueTitle } from "./catalogue-downloads.js";
+
 export const navItems = [
   { label: "Home", href: "/" },
   { label: "About Us", href: "/about" },
@@ -6,7 +8,7 @@ export const navItems = [
     href: "/products",
     children: [{ label: "All Products", href: "/products" }],
   },
-  { label: "Downloads", href: "/downloads" },
+  { label: catalogueTitle, href: "/downloads" },
   { label: "Contact Us", href: "/contact" },
 ];
 

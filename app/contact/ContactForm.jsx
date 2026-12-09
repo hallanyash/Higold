@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import ButtonIcon from "@/components/ButtonIcon";
 
 const inputClass = "focus-ring showroom-control mt-2 w-full";
 
@@ -57,7 +58,8 @@ export default function ContactForm() {
           <textarea name="message" rows={5} maxLength={2000} className={inputClass} />
         </label>
       </div>
-      <button type="submit" disabled={pending} className="focus-ring showroom-action mt-5 w-full disabled:opacity-60 sm:w-auto">
+      <button type="submit" disabled={pending} className="focus-ring showroom-action mt-5 w-full gap-2 disabled:opacity-60 sm:w-auto">
+        <ButtonIcon name="send" />
         {pending ? "Sending…" : "Send message"}
       </button>
       {notice && (

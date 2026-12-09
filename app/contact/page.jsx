@@ -48,7 +48,7 @@ export default function ContactPage() {
               {whatsapp && (
                 <div className="py-4">
                   <dt className="text-sm font-semibold text-brand-900">WhatsApp</dt>
-                  <dd className="mt-2"><Action href={whatsapp} label="Chat with us" external /></dd>
+                  <dd className="mt-2"><Action href={whatsapp} label="Chat with us" icon="whatsapp" external /></dd>
                 </div>
               )}
               <div className="py-4">
