@@ -11,8 +11,8 @@ export default function ContactCTA() {
   const phoneHref = phone?.replace(/[^+\d]/g, "");
 
   return (
-    <section id={contact.sectionId} className="bg-footer">
-      <div className="showroom-shell grid items-center gap-8 py-10 md:py-14 lg:grid-cols-2 lg:gap-16">
+    <section id={contact.sectionId} className="bg-footer py-16 md:py-24">
+      <div className="showroom-shell grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
         <div>
           <h2 className="text-balance font-display text-[30px] leading-tight tracking-tight text-brand-900 md:text-[38px]">{contact.title}</h2>
           <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />

@@ -9,8 +9,8 @@ export default function CatalogueDownloadCTA() {
   const lift = "motion-safe:transition-[transform,box-shadow,background-color] motion-safe:duration-200 [@media(hover:hover)]:hover:shadow-md [@media(hover:hover)]:motion-safe:hover:-translate-y-0.5";
 
   return (
-    <section className="bg-white">
-      <div className="showroom-shell py-10 text-center md:py-14">
+    <section className="bg-white py-16 md:py-24">
+      <div className="showroom-shell text-center">
         <Heading>{title}</Heading>
         <p className="mx-auto mt-4 max-w-xl text-stone-700">{text}</p>
 

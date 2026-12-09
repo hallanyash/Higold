@@ -3,8 +3,8 @@ import ButtonIcon from "@/components/ButtonIcon";
 
 export function Section({ id, className = "", children }) {
   return (
-    <section id={id} className={className}>
-      <div className="showroom-shell py-14 md:py-20">{children}</div>
+    <section id={id} className={`py-16 md:py-24 ${className}`}>
+      <div className="showroom-shell">{children}</div>
     </section>
   );
 }

@@ -66,7 +66,7 @@ export default function HeroCarousel({ slides }) {
     if (!autoplay) return;
     const timer = window.setTimeout(() => {
       setPosition({ active: (active + 1) % count, previous: active });
-    }, 5000);
+    }, 6000);
     return () => window.clearTimeout(timer);
   }, [active, autoplay, count]);
 
@@ -116,7 +116,7 @@ export default function HeroCarousel({ slides }) {
       aria-roledescription="carousel"
       aria-label="Featured"
       tabIndex={count > 1 ? 0 : undefined}
-      className="focus-ring relative isolate h-[380px] touch-pan-y overflow-hidden bg-brand-900 md:h-[420px] lg:h-[590px]"
+      className="focus-ring relative isolate h-[70svh] min-h-[360px] touch-pan-y overflow-hidden bg-brand-900 md:h-[420px] lg:h-[590px]"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -154,21 +154,30 @@ export default function HeroCarousel({ slides }) {
             {(current || index === position.previous || index === 0) && (
               <SlideImage slide={slide} first={index === 0} />
             )}
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-transparent" />
+            <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent md:hidden" />
             {slide.title && (
-              <div className={`relative flex h-full items-center bg-gradient-to-r from-black/75 via-black/45 to-black/15 text-white md:to-transparent ${count > 1 ? "pb-[72px] md:pb-8" : "pb-8"}`}>
-                <div className={`mx-auto w-full max-w-7xl md:px-24 ${count > 1 ? "px-[68px] [@media(pointer:coarse)]:max-md:px-[60px]" : "px-6"}`}>
-                  <Title className="max-w-2xl text-balance font-display text-[clamp(2rem,5vw,4.5rem)] leading-[1.06] tracking-tight">
+              <div className={`relative flex h-full items-end text-white md:items-center ${count > 1 ? "pb-20 pt-6 md:pb-12" : "py-8"}`}>
+                <div className={`mx-auto w-full max-w-7xl px-6 ${count > 1 ? "md:px-24" : ""}`}>
+                  <Title className="max-w-2xl text-balance font-display text-[clamp(2rem,7vw,3.5rem)] leading-[1.06] tracking-tight md:text-[clamp(2.5rem,5vw,4.5rem)]">
                     {slide.title}
                   </Title>
-                  {slide.subtitle && <p className="mt-3 max-w-lg text-base md:text-lg">{slide.subtitle}</p>}
-                  {slide.ctaLabel && slide.ctaHref && (
-                    <a
-                      href={slide.ctaHref}
-                      className="focus-ring mt-5 inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-accent-100 motion-safe:transition-colors"
-                    >
-                      {slide.ctaLabel}
-                    </a>
-                  )}
+                  {slide.subtitle && <p className="mt-3 max-w-lg text-lg md:text-xl">{slide.subtitle}</p>}
+                  <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2 empty:hidden">
+                    {slide.ctaLabel && slide.ctaHref && (
+                      <a
+                        href={slide.ctaHref}
+                        className="focus-ring inline-flex min-h-11 items-center rounded-lg bg-white px-5 py-3 text-sm font-semibold text-brand-900 hover:bg-accent-100 motion-safe:transition-colors"
+                      >
+                        {slide.ctaLabel}
+                      </a>
+                    )}
+                    {slide.secondaryCta && (
+                      <a href={slide.secondaryCta.href} target="_blank" rel="noopener noreferrer" className={`${controlFocus} inline-flex min-h-11 items-center rounded-sm text-sm font-semibold text-white underline underline-offset-4 hover:text-accent-100`}>
+                        {slide.secondaryCta.label}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             )}
@@ -184,11 +193,11 @@ export default function HeroCarousel({ slides }) {
               type="button"
               aria-label={direction < 0 ? "Previous slide" : "Next slide"}
               onClick={() => select(active + direction)}
-              className={`${controlFocus} absolute top-1/2 z-20 grid h-12 w-12 -translate-y-1/2 place-items-center rounded-full border border-white/30 bg-white/10 text-white backdrop-blur-md transition duration-200 hover:bg-white/90 hover:text-[#1a1a1a] motion-safe:hover:scale-105 motion-safe:active:scale-95 motion-reduce:transition-none lg:h-14 lg:w-14 [@media(pointer:coarse)]:h-10 [@media(pointer:coarse)]:w-10 ${
+              className={`${controlFocus} absolute top-1/2 z-20 hidden size-11 -translate-y-1/2 place-items-center rounded-full border border-white/40 bg-white/[0.15] text-white backdrop-blur-md hover:bg-white/25 motion-safe:transition-colors md:grid ${
                 direction < 0 ? "left-4 lg:left-6" : "right-4 lg:right-6"
               }`}
             >
-              <svg aria-hidden="true" className="h-5 w-5 lg:h-6 lg:w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <svg aria-hidden="true" className="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                 <path d={direction < 0 ? "m15 18-6-6 6-6" : "m9 18 6-6-6-6"} />
               </svg>
             </button>
@@ -201,6 +210,7 @@ export default function HeroCarousel({ slides }) {
                 aria-label={`Go to slide ${index + 1}`}
                 role="tab"
                 aria-selected={index === active}
+                aria-current={index === active ? "true" : undefined}
                 aria-controls={`${carouselId}-slide-${index}`}
                 tabIndex={index === active ? 0 : -1}
                 onClick={() => select(index)}
@@ -214,7 +224,7 @@ export default function HeroCarousel({ slides }) {
           </div>
         </>
       )}
-      <p aria-live="polite" aria-atomic="true" className="sr-only">
+      <p aria-live={autoplay ? "off" : "polite"} aria-atomic="true" className="sr-only">
         Slide {active + 1} of {count}{slides[active].title ? `: ${slides[active].title}` : ""}
       </p>
     </section>

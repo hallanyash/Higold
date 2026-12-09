@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import logo from "@/app/logo.webp";
-import { catalogueRequest, navItems, utilityItems } from "@/config/navigation";
+import { navItems, utilityItems } from "@/config/navigation";
+import { home } from "@/config/home";
 import { storefrontProductCategories as fallbackProductCategories } from "@/config/product-categories";
 import { site } from "@/config/site";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
@@ -17,19 +18,19 @@ const VIEWPORT_MARGIN = 16;
 const searchItem = utilityItems.find((item) => item.type === "search");
 const productsItem = navItems.find((item) => item.href === "/products");
 
-function CatalogueRequestLink({ onClick }) {
+function WhatsAppChatLink({ onClick }) {
   if (!site.whatsappNumber) return null;
 
   return (
     <a
-      href={buildWhatsAppUrl(site.whatsappNumber, catalogueRequest.message)}
+      href={buildWhatsAppUrl(site.whatsappNumber, home.contact.greeting)}
       target="_blank"
       rel="noopener noreferrer"
       onClick={onClick}
       className="focus-ring inline-flex min-h-11 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-brand-700 px-3 text-sm font-semibold text-white hover:bg-brand-800 motion-safe:transition-colors sm:px-4"
     >
       <ButtonIcon name="whatsapp" />
-      {catalogueRequest.label}
+      {home.contact.label}
     </a>
   );
 }
@@ -108,12 +109,20 @@ export default function Header({ categories = [] }) {
   const [openHref, setOpenHref] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [panelOffset, setPanelOffset] = useState(0);
+  const [scrolled, setScrolled] = useState(false);
   const headerRef = useRef(null);
   const panelRef = useRef(null);
   const productPanelRef = useRef(null);
   const productTriggerRef = useRef(null);
   const productActivated = useRef(false);
   const closeTimer = useRef(null);
+
+  useEffect(() => {
+    const sync = () => setScrolled(window.scrollY > 8);
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    return () => window.removeEventListener("scroll", sync);
+  }, []);
 
   const productCategories = Array.isArray(categories)
     ? categories.filter((category) => category?.name && category?.slug)
@@ -371,7 +380,7 @@ export default function Header({ categories = [] }) {
       {desktopProductOpen && (
         <div aria-hidden="true" onClick={closeMenus} className="fixed inset-0 z-40 hidden bg-black/20 xl:block" />
       )}
-    <header ref={headerRef} className="sticky top-0 z-50 border-b border-nav-border bg-white xl:h-[88px]">
+    <header ref={headerRef} className={`sticky top-0 z-50 border-b border-nav-border bg-white motion-safe:transition-shadow xl:h-[88px] ${scrolled ? "shadow-sm" : ""}`}>
       <div className="mx-auto grid h-[72px] max-w-7xl grid-cols-[auto_1fr_auto] items-center px-6 xl:h-full">
         <Link href="/" aria-label={`${site.name} home`} className="focus-ring block w-[132px] shrink-0 rounded sm:w-[160px]">
           <Image
@@ -410,7 +419,7 @@ export default function Header({ categories = [] }) {
                             ? "text-nav-active after:absolute after:left-0 after:right-0 after:-bottom-2 after:h-0.5 after:bg-nav-active after:content-['']"
                             : isProducts && desktopProductOpen
                               ? "text-brand-700 hover:text-nav-active"
-                              : "text-nav-text hover:text-nav-active"
+                              : "text-stone-800 hover:text-brand-900 hover:underline hover:underline-offset-8"
                         }`}
                       >
                         {item.label}
@@ -453,12 +462,12 @@ export default function Header({ categories = [] }) {
               <Link
                 href={searchItem.href}
                 aria-label={searchItem.label}
-                className="focus-ring rounded-sm text-nav-text transition-colors hover:text-nav-active"
+                className="focus-ring inline-grid size-10 shrink-0 place-items-center rounded-md text-stone-800 transition-colors hover:bg-brand-50 hover:text-brand-900"
               >
                 <SearchIcon className="h-[18px] w-[18px]" />
               </Link>
             ) : null}
-            <CatalogueRequestLink />
+            <WhatsAppChatLink />
           </div>
 
         <button
@@ -509,7 +518,7 @@ export default function Header({ categories = [] }) {
                         className={`focus-ring flex-1 rounded-lg py-2.5 text-sm font-medium ${
                           active
                             ? "text-brand-900 underline decoration-brand-700 decoration-2 underline-offset-4"
-                            : "text-stone-700"
+                            : "text-stone-800 hover:text-brand-900 hover:underline hover:underline-offset-4"
                         }`}
                       >
                         {item.label}
@@ -550,7 +559,7 @@ export default function Header({ categories = [] }) {
                   {searchItem.label}
                 </Link>
               ) : null}
-              <CatalogueRequestLink onClick={closeMenus} />
+              <WhatsAppChatLink onClick={closeMenus} />
             </div>
           </nav>
         </div>

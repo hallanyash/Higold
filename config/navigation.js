@@ -20,11 +20,6 @@ export const utilityItems = [
   },
 ];
 
-export const catalogueRequest = {
-  label: "Request a catalogue",
-  message: "Hi, I’d like to request your furniture catalogue.",
-};
-
 export const productsMenu = {
   featured: {
     label: "Catalogue",

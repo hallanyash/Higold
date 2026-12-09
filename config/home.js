@@ -1,11 +1,20 @@
 import { catalogueTitle } from "./catalogue-downloads.js";
+import { site } from "./site.js";
+import { buildWhatsAppUrl } from "../lib/whatsapp.js";
+
+const whatsappLabel = "Chat on WhatsApp";
+const whatsappGreeting = "Hello, I’d like to know more about your furniture catalogue.";
 
 export const placeholderSlides = [
   {
-    title: "Original design, reliable quality",
-    subtitle: "Explore furniture for the spaces you live in.",
-    ctaLabel: "Explore the catalogue",
-    ctaHref: "#catalogue",
+    title: "Furniture crafted for every room",
+    subtitle: "Discover thoughtful designs and quality finishes for the spaces you use every day.",
+    ctaLabel: "View catalogues",
+    ctaHref: "/downloads",
+    secondaryCta: site.whatsappNumber ? {
+      label: whatsappLabel,
+      href: buildWhatsAppUrl(site.whatsappNumber, whatsappGreeting),
+    } : undefined,
     imageDesktop: { url: "/placeholders/hero-1.webp" },
     altText: "Ivory sofa and oak coffee table in a sunlit living room",
     order: 1,
@@ -61,17 +70,22 @@ export const home = {
     ],
     button: { href: "/about", label: "Learn more" },
   },
-  factory: {
-    images: [
-      { src: "/placeholders/factory-1.webp", alt: "Illustrative woodworking assembly bench" },
-      { src: "/placeholders/factory-2.webp", alt: "Illustrative upholstery bench with fabric samples" },
-      { src: "/placeholders/factory-3.webp", alt: "Illustrative workshop with finished cabinets" },
-    ],
-  },
   craftGallery: {
     title: "Furniture Craftsmanship",
-    text: "Illustrative workshop photos highlighting woodworking, upholstery and furniture assembly.",
-    button: { href: "/products", label: "Explore our furniture" },
+    intro: "Explore the materials, textures and finishes behind our furniture collections.",
+    images: [
+      { src: "/placeholders/factory-1.webp", alt: "Illustrative woodworking assembly bench", label: "Solid wood joinery" },
+      { src: "/placeholders/factory-2.webp", alt: "Illustrative upholstery bench with fabric samples", label: "Hand-finished upholstery" },
+      { src: "/placeholders/factory-3.webp", alt: "Illustrative workshop with finished cabinets", label: "Quality-checked assembly" },
+    ],
+    showIllustrativeCaption: true,
+    caption: "Illustrative workshop photos highlighting woodworking, upholstery and furniture assembly.",
+    stats: [
+      { value: "X+ years", label: "Experience" },
+      { value: "X+ pieces", label: "Delivered" },
+      { value: "X-year", label: "Warranty" },
+    ],
+    button: { href: "/downloads", label: "View our catalogues" },
   },
   catalogue: {
     title: catalogueTitle,
@@ -82,8 +96,8 @@ export const home = {
   contact: {
     title: "Chat with Us on WhatsApp",
     text: "Ask our team about a product, a finish or the dimensions you need.",
-    greeting: "Hello, I’d like to know more about your furniture catalogue.",
-    label: "Open WhatsApp",
+    greeting: whatsappGreeting,
+    label: whatsappLabel,
     sectionId: "whatsapp-enquiry",
     responseTime: "Typically replies within 1 hour",
     hours: "Mon-Sat, 10am-7pm",
