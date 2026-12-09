@@ -173,6 +173,7 @@ export default function ProductDetail({ product }) {
             <InterestedButton
               product={{ id: product.id, nameEn: product.nameEn, displayName, slug: product.slug }}
               variant={{ sku: variant?.sku }}
+              includeSku={product.category?.slug !== "sofas"}
               size="lg"
             />
             <p className="text-center text-xs leading-relaxed text-muted sm:text-left">

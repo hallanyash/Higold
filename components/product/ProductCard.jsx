@@ -45,6 +45,7 @@ export default function ProductCard({ product, priority = false }) {
             <InterestedButton
               product={{ id: product.id, nameEn: product.nameEn, displayName: name, slug: product.slug }}
               variant={{ sku: product.sku }}
+              includeSku={product.categorySlug !== "sofas"}
             />
           )}
         </div>

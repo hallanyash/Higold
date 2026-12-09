@@ -37,10 +37,11 @@ export const productCategories = groups.map(([name, slug, children]) => ({
 }));
 
 const storefrontCategorySlugs = new Set([
-  "coffee-tables", "side-corner-tables", "tv-units",
+  "dressing-tables",
+  "sofas", "coffee-tables", "tv-units",
   "dining-tables", "sideboards",
   "office-chairs", "desks", "bookcases",
-  "entryway-cabinets", "chests-of-drawers", "tall-cabinets",
+  "console-tables", "entryway-cabinets", "chests-of-drawers", "tall-cabinets",
 ]);
 
 export const storefrontProductCategories = productCategories

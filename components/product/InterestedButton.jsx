@@ -17,13 +17,18 @@ export default function InterestedButton({
   variantStyle = "solid",
   size = "md",
   fullWidth = true,
+  includeSku = true,
 }) {
   const [logging, setLogging] = useState(false);
   const activeTimer = useRef(null);
   const productUrl = `${publicSiteUrl}/products/${product.slug}`;
   const sku = variant?.sku || "";
   const name = product.displayName || product.nameEn;
-  const message = buildLeadMessage({ name: product.nameEn, sku, url: productUrl });
+  const message = buildLeadMessage({
+    name: includeSku ? product.nameEn : name,
+    sku: includeSku ? sku : "",
+    url: productUrl,
+  });
 
   function recordLead() {
     if (activeTimer.current !== null) return;

@@ -1,3 +1,9 @@
+import { catalogues } from "./config/catalogue-downloads.js";
+
+const bundledCatalogueFiles = catalogues
+  .filter(({ bundledPdf }) => bundledPdf)
+  .map(({ bundledPdf }) => `./${bundledPdf}`);
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   experimental: {
@@ -6,8 +12,8 @@ const nextConfig = {
   poweredByHeader: false,
   serverExternalPackages: ["mongoose", "cloudinary"],
   outputFileTracingIncludes: {
-    "/downloads": ["./HIGOLD Beside Catalog.pdf"],
-    "/api/catalogue-download": ["./HIGOLD Beside Catalog.pdf"],
+    "/downloads": bundledCatalogueFiles,
+    "/api/catalogue-download": bundledCatalogueFiles,
   },
   images: {
     loader: "custom",

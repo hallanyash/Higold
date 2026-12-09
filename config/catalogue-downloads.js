@@ -17,11 +17,13 @@ export const catalogues = [
     name: "Office Chairs",
     description: "Task, executive, visitor and training chairs.",
     image: "/placeholders/category-office.webp",
+    bundledPdf: "HIGOLD OUT DOOR FURNITURE CHAIR CATALOG.pdf",
   },
   {
     slug: "sofas",
     name: "Sofas",
     description: "Sofas and modular seating for living spaces.",
     image: "/placeholders/hero-1.webp",
+    bundledPdf: "HIGOLD OUT DOOR FURNITURE SOFA CATALOGE.pdf",
   },
 ];
