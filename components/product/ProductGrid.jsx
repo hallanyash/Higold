@@ -3,7 +3,9 @@ import ProductCard from "./ProductCard";
 
 export const productGridClass = "grid grid-cols-1 items-stretch gap-3 min-[360px]:grid-cols-2 sm:gap-4 lg:grid-cols-3 lg:gap-6 xl:grid-cols-4";
 
-export default function ProductGrid({ products }) {
+export const searchProductGridClass = "grid grid-cols-2 items-stretch gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6";
+
+export default function ProductGrid({ products, gridClass = productGridClass }) {
   if (!products.length) {
     return (
       <div className="showroom-panel px-4 py-10 text-center">
@@ -16,7 +18,7 @@ export default function ProductGrid({ products }) {
   }
 
   return (
-    <div className={productGridClass}>
+    <div className={gridClass}>
       {products.map((product, index) => <ProductCard key={product.id} product={product} priority={index < 4} />)}
     </div>
   );

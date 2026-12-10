@@ -1,4 +1,5 @@
 import { readJsonRequest } from "@/lib/api-request";
+import { sendContactEmail } from "@/lib/contact-email";
 import { normaliseDownloadPhone } from "@/lib/phone";
 import { rateLimit } from "@/lib/rate-limit";
 import { contactEnquirySchema } from "@/lib/validators";
@@ -23,7 +24,10 @@ export async function POST(request) {
     if (!limit.success) {
       return reply({ error: "Too many messages. Please try again in a minute." }, 429, { "Retry-After": String(limit.retryAfter) });
     }
-    await ContactEnquiry.create({ ...result.data, phone });
+    const enquiry = await ContactEnquiry.create({ ...result.data, phone });
+    await sendContactEmail(enquiry).catch((failure) => {
+      console.warn("[contact] enquiry saved but email notification failed:", String(enquiry._id), failure.message);
+    });
     return reply({ ok: true }, 201);
   } catch (error) {
     console.error("[contact] could not save enquiry:", error?.name);

@@ -12,7 +12,7 @@ const getCatalogueEntries = unstable_cache(
 );
 
 export default async function sitemap() {
-  const pages = ["/", "/about", "/contact", "/products"].map((path) => ({
+  const pages = ["/", "/about", "/contact", "/products", "/downloads"].map((path) => ({
     url: new URL(path, site.url).href,
   }));
 

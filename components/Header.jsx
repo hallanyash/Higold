@@ -461,8 +461,9 @@ export default function Header({ categories = [] }) {
             {searchItem ? (
               <Link
                 href={searchItem.href}
-                aria-label={searchItem.label}
-                className="focus-ring inline-grid size-10 shrink-0 place-items-center rounded-md text-stone-800 transition-colors hover:bg-brand-50 hover:text-brand-900"
+                aria-label="Search"
+                aria-current={isActivePath(pathname, searchItem.href) ? "page" : undefined}
+                className="focus-ring inline-grid size-10 shrink-0 place-items-center rounded-md text-stone-800 transition-colors hover:bg-brand-50 hover:text-brand-900 aria-[current=page]:bg-brand-100 aria-[current=page]:text-brand-900"
               >
                 <SearchIcon className="h-[18px] w-[18px]" />
               </Link>
@@ -553,7 +554,8 @@ export default function Header({ categories = [] }) {
               {searchItem ? (
                 <Link
                   href={searchItem.href}
-                  className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted"
+                  aria-current={isActivePath(pathname, searchItem.href) ? "page" : undefined}
+                  className="focus-ring inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-medium text-muted aria-[current=page]:text-brand-900 aria-[current=page]:underline"
                 >
                   <SearchIcon className="h-4 w-4" />
                   {searchItem.label}

@@ -18,7 +18,7 @@ export default function ContactPage() {
 
   return (
     <section className="bg-footer">
-      <div className="showroom-shell py-12 md:py-20">
+      <div className="showroom-shell pb-24 pt-12 md:py-20">
         <h1 className="showroom-title">Contact Us</h1>
         <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />
         <p className="mt-5 max-w-xl leading-relaxed text-stone-700">

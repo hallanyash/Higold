@@ -107,7 +107,15 @@ export default function SiteFooter() {
                 </a>
               </li>
             ))}
-            {phones.length > 0 && home.contact.hours && <li className="pl-6 text-sm">{home.contact.hours}</li>}
+            {phones.length > 0 && home.contact.hours && (
+              <li className="flex items-center gap-2 text-sm">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className={iconClass}>
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                {home.contact.hours}
+              </li>
+            )}
             {address && (
               <li>
                 <span className="block font-semibold text-brand-900">Warehouse</span>

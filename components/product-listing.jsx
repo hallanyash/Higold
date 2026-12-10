@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
-import ProductGrid from "@/components/product/ProductGrid";
+import ProductGrid, { searchProductGridClass } from "@/components/product/ProductGrid";
 import ProductGridSkeleton from "@/components/product/ProductGridSkeleton";
 import { getProductPage } from "@/lib/products";
 
@@ -17,7 +17,7 @@ function getPageNumbers(page, pageCount) {
   return numbers;
 }
 
-async function ProductResults({ requestedPage, categorySlugs, query, baseHref }) {
+export async function ProductResults({ requestedPage, categorySlugs = [], query = "", baseHref, emptyState }) {
   let catalogue;
 
   try {
@@ -27,6 +27,8 @@ async function ProductResults({ requestedPage, categorySlugs, query, baseHref })
     console.error("[products] catalogue unavailable:", error?.message || error);
     return <p className="showroom-panel p-8 text-center text-muted">The catalogue is temporarily unavailable.</p>;
   }
+
+  if (!catalogue.products.length && emptyState) return emptyState;
 
   function pageHref(page) {
     const params = new URLSearchParams();
@@ -39,10 +41,12 @@ async function ProductResults({ requestedPage, categorySlugs, query, baseHref })
     <>
       {catalogue.products.length > 0 && (
         <p className="mb-5 text-sm text-muted">
-          {catalogue.total} {catalogue.total === 1 ? "product" : "products"}{query && <> for &ldquo;{query}&rdquo;</>}
+          {catalogue.total} {query
+            ? <>{catalogue.total === 1 ? "result" : "results"} for &ldquo;{query}&rdquo;</>
+            : catalogue.total === 1 ? "product" : "products"}
         </p>
       )}
-      <ProductGrid products={catalogue.products} />
+      <ProductGrid products={catalogue.products} gridClass={query ? searchProductGridClass : undefined} />
       {catalogue.pageCount > 1 && (
         <nav aria-label="Product pages" className="mt-10 flex flex-wrap items-center justify-center gap-4">
           {catalogue.page > 1 && (
@@ -73,14 +77,11 @@ async function ProductResults({ requestedPage, categorySlugs, query, baseHref })
   );
 }
 
-export default async function ProductListing({ searchParams, category, search = false }) {
+export default async function ProductListing({ searchParams, category }) {
   const params = await searchParams;
   const page = Number(params.page);
   const requestedPage = Number.isSafeInteger(page) && page > 0 ? page : 1;
-  const query = search && typeof params.q === "string"
-    ? params.q.trim().slice(0, 100).replace(/\s+/g, " ").trim()
-    : "";
-  const baseHref = search ? "/search" : category ? `/products/category/${category.slug}` : "/products";
+  const baseHref = category ? `/products/category/${category.slug}` : "/products";
   const categorySlugs = category
     ? [category.slug, ...(category.children ?? []).map((child) => child.slug)]
     : [];
@@ -88,26 +89,8 @@ export default async function ProductListing({ searchParams, category, search = 
   return (
     <section className="bg-showroom-canvas">
       <div className="showroom-shell py-12 md:py-16">
-        <h1 className="showroom-title">{search ? "Search products" : category?.name ?? "Our Products"}</h1>
+        <h1 className="showroom-title">{category?.name ?? "Our Products"}</h1>
         <div aria-hidden="true" className="mt-4 h-0.5 w-10 bg-accent-500" />
-        {search && (
-          <form role="search" action="/search" method="get" className="mt-8 flex max-w-xl gap-2">
-            <label htmlFor="product-search" className="sr-only">Search products</label>
-            <input
-              id="product-search"
-              name="q"
-              type="search"
-              defaultValue={query}
-              maxLength={100}
-              required
-              placeholder="Product name, category, material or SKU"
-              className="focus-ring showroom-control flex-1"
-            />
-            <button type="submit" className="focus-ring showroom-action">
-              Search
-            </button>
-          </form>
-        )}
         {category?.children?.length > 0 && (
           <nav aria-label="Subcategories" className="mt-6 flex flex-wrap gap-2">
             {category.children.map((child) => (
@@ -117,13 +100,11 @@ export default async function ProductListing({ searchParams, category, search = 
             ))}
           </nav>
         )}
-        {(!search || query) && (
-          <div className="mt-8">
-            <Suspense key={JSON.stringify([baseHref, requestedPage, query])} fallback={<ProductGridSkeleton />}>
-              <ProductResults requestedPage={requestedPage} categorySlugs={categorySlugs} query={query} baseHref={baseHref} />
-            </Suspense>
-          </div>
-        )}
+        <div className="mt-8">
+          <Suspense key={JSON.stringify([baseHref, requestedPage])} fallback={<ProductGridSkeleton />}>
+            <ProductResults requestedPage={requestedPage} categorySlugs={categorySlugs} baseHref={baseHref} />
+          </Suspense>
+        </div>
       </div>
     </section>
   );

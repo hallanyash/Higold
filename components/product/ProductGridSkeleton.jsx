@@ -1,10 +1,10 @@
 import { productGridClass } from "./ProductGrid";
 
-export default function ProductGridSkeleton() {
+export default function ProductGridSkeleton({ gridClass = productGridClass }) {
   return (
     <div role="status">
       <span className="sr-only">Loading products</span>
-      <div aria-hidden="true" className={productGridClass}>
+      <div aria-hidden="true" className={gridClass}>
         {Array.from({ length: 8 }, (_, index) => (
           <div key={index} className="flex h-full flex-col overflow-hidden rounded-2xl border border-card-border bg-white">
             <div className="aspect-[4/3] bg-white" />
