@@ -1,9 +1,14 @@
 import Image from "next/image";
 import { home } from "@/config/home";
+import { countPublishedProducts } from "@/lib/products";
 import { Action, Heading, Section } from "./Section";
 
-export default function AboutStrip() {
+export default async function AboutStrip() {
   const { title, text, image, stats, button } = home.about;
+  const productCount = await countPublishedProducts().catch((error) => {
+    console.error("[home] product count unavailable:", error?.name);
+    return null;
+  });
 
   return (
     <Section className="bg-white">
@@ -15,10 +20,14 @@ export default function AboutStrip() {
         <div>
           <p className="leading-relaxed text-stone-600">{text}</p>
           <dl className="my-7 grid grid-cols-3 gap-3 border-y border-brand-100 py-5">
-            {stats.map(({ value, label }) => (
-              <div key={label}>
+            {stats.map(({ key, value, label }) => (
+              <div key={label} className="min-w-0">
                 <dt className="text-sm text-stone-600">{label}</dt>
-                <dd className="mt-1 text-2xl font-semibold text-brand-700">{value}</dd>
+                <dd className={`mt-1 font-semibold text-brand-700 ${key === "markets" ? "text-base lg:whitespace-nowrap lg:text-[clamp(0.875rem,1.4vw,1.125rem)]" : "text-2xl"}`}>
+                  {key === "product-count"
+                    ? productCount === null ? <span aria-label="Count unavailable">—</span> : `${productCount}+`
+                    : value}
+                </dd>
               </div>
             ))}
           </dl>

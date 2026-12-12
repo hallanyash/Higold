@@ -12,7 +12,7 @@ function SlideImage({ slide, first }) {
     alt: slide.altText,
     sizes: "100vw",
     fill: true,
-    className: "object-cover",
+    className: "block h-full w-full object-cover object-center",
   };
 
   if (!slide.imageMobile?.url) {
@@ -31,7 +31,7 @@ function SlideImage({ slide, first }) {
   }).props;
 
   return (
-    <picture>
+    <picture className="absolute inset-0 block h-full w-full">
       <source media="(max-width: 767px)" srcSet={mobile.srcSet || mobile.src} sizes="100vw" />
       <img {...desktop} alt={slide.altText} />
     </picture>
@@ -116,7 +116,7 @@ export default function HeroCarousel({ slides }) {
       aria-roledescription="carousel"
       aria-label="Featured"
       tabIndex={count > 1 ? 0 : undefined}
-      className="focus-ring relative isolate h-[70svh] min-h-[360px] touch-pan-y overflow-hidden bg-brand-900 md:h-[420px] lg:h-[590px]"
+      className="focus-ring relative isolate m-0 block h-[70svh] min-h-[360px] touch-pan-y overflow-hidden border-0 bg-brand-900 p-0 md:h-[calc(100svh-73px)] xl:h-[calc(100svh-88px)]"
       onPointerEnter={(event) => event.pointerType === "mouse" && setHovered(true)}
       onPointerLeave={(event) => event.pointerType === "mouse" && setHovered(false)}
       onFocus={() => setFocused(true)}
@@ -147,7 +147,7 @@ export default function HeroCarousel({ slides }) {
             aria-label={`${index + 1} of ${count}`}
             aria-hidden={current ? undefined : true}
             inert={!current}
-            className={`absolute inset-0 transition-opacity duration-[600ms] motion-reduce:transition-none ${
+            className={`absolute inset-0 h-full w-full transition-opacity duration-[600ms] motion-reduce:transition-none ${
               current ? "z-10 opacity-100" : "pointer-events-none opacity-0"
             }`}
           >

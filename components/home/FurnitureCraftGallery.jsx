@@ -3,7 +3,7 @@ import { home } from "@/config/home";
 import { Action, Heading } from "./Section";
 
 export default function FurnitureCraftGallery() {
-  const { title, intro, images, showIllustrativeCaption, caption, stats, button } = home.craftGallery;
+  const { title, intro, images, showIllustrativeCaption, caption, button } = home.craftGallery;
 
   return (
     <section className="bg-footer py-16 pb-24 md:py-24">
@@ -31,14 +31,6 @@ export default function FurnitureCraftGallery() {
         </div>
         {showIllustrativeCaption && <p className="mt-7 text-center text-xs leading-relaxed text-stone-600">{caption}</p>}
 
-        <dl className="mx-auto mt-8 grid max-w-3xl grid-cols-3 gap-2 border-y border-showroom-line py-5 text-center sm:gap-6">
-          {stats.map(({ value, label }) => (
-            <div key={label} className="flex flex-col gap-1">
-              <dt className="order-2 text-xs font-medium text-stone-700 sm:text-sm">{label}</dt>
-              <dd className="order-1 font-display text-lg font-semibold leading-tight text-brand-900 sm:text-2xl">{value}</dd>
-            </div>
-          ))}
-        </dl>
         <div className="mt-7 text-center"><Action {...button} /></div>
       </div>
     </section>

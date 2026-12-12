@@ -64,9 +64,9 @@ export const home = {
     text: "Find furniture for the rooms you use every day. Compare finishes, dimensions and configurations in the catalogue, then talk to our team about the pieces that fit your space.",
     image: { src: "/placeholders/hero-1.webp", alt: "Neutral furniture in a sunlit living room" },
     stats: [
-      { value: "XX", label: "Years in business" },
-      { value: "XX", label: "Products" },
-      { value: "XX", label: "Markets served" },
+      { value: "5+", label: "Years in business" },
+      { key: "product-count", label: "Products" },
+      { key: "markets", value: "India & International", label: "Markets served" },
     ],
     button: { href: "/about", label: "Learn more" },
   },
@@ -80,11 +80,6 @@ export const home = {
     ],
     showIllustrativeCaption: true,
     caption: "Illustrative workshop photos highlighting woodworking, upholstery and furniture assembly.",
-    stats: [
-      { value: "X+ years", label: "Experience" },
-      { value: "X+ pieces", label: "Delivered" },
-      { value: "X-year", label: "Warranty" },
-    ],
     button: { href: "/downloads", label: "View our catalogues" },
   },
   catalogue: {
