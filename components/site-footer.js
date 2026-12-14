@@ -130,6 +130,12 @@ export default function SiteFooter() {
       <div className="border-t border-showroom-line bg-footer">
         <div className="showroom-shell flex flex-wrap items-center justify-between gap-3 pb-20 pt-4 text-sm text-stone-700 lg:pb-5">
           <p>&copy; {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+          <p>
+            Created by{" "}
+            <a href="https://pixelgrowthstudio.online" className={`${linkClass} font-semibold underline underline-offset-4`}>
+              Pixelgrowthstudio
+            </a>
+          </p>
           {legal.length > 0 && (
             <nav aria-label="Footer legal links" className="flex flex-wrap gap-4">
               {legal.map(({ href, shortLabel }) => <Link key={shortLabel} href={href} className={linkClass}>{shortLabel}</Link>)}
